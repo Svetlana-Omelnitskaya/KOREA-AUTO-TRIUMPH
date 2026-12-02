@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Korea Auto Triumph — автомобили из Кореи под ключ</title>
+        <link rel="preconnect" href="https://googleapis.com">
+        <link rel="preconnect" href="https://gstatic.com" crossorigin>
+        <link href="https://googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    
+    <body>
+        <header class="header">
+            <div class="container header__container">
+                <a href="#" class="logo">
+                    <img src="img/logo-icon.png" alt="Korea Auto Triumph" class="logo__img">
+                    <span class="logo__text">
+                        <span class="logo-color-navy">Korea</span>
+                        <span class="logo-color-black">Auto</span>
+                        <span class="logo-color-red">Triumph</span>
+                    </span>
+                </a>
+    
+                <nav class="nav" id="mainNav">
+                    <ul class="nav__list">
+                        <li><a href="#" class="nav__link active">Главная</a></li>
+                        <li><a href="#calculator" class="nav__link">Калькулятор</a></li>
+                        <li><a href="#catalog" class="nav__link">Каталог</a></li>
+                        <li><a href="#blog" class="nav__link">Блог</a></li>
+                        <li><a href="#trust" class="nav__link">Отзывы</a></li>
+                        <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                    </ul>
+    
+                    <div class="nav__mobile-footer">
+                        <a href="tel:+375293292431" class="nav__mobile-phone">+375 (29) 329-24-31</a>
+                        <a href="tel:+375296996119" class="nav__mobile-phone">+375 (29) 699-61-19</a>
+                        <div class="nav__mobile-socials">
+                            <a href="https://t.me/Auto_Triumph_lead_bot" target="_blank" rel="noopener noreferrer"
+                                class="nav__social-link" aria-label="Telegram">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/auto.triumf?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+                                class="nav__social-link" aria-label="Instagram">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
+                            <a href="viber://chat?number=%2B375296996119" class="nav__social-link viber-smart-link" aria-label="Viber">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.679.633 9.739c-.066 3.06-.146 8.798 5.401 10.354h.005l-.005 2.371s-.037.96.597 1.155c.764.238 1.215-.49 1.946-1.273.401-.43.956-1.066 1.375-1.552 3.79.318 6.705-.411 7.037-.519.766-.248 5.101-.805 5.805-6.564.728-5.94-.353-9.69-2.299-11.38l-.002-.001C18.678.663 14.357-.016 11.398.002zm.062 1.883c2.473-.015 6.082.55 7.624 1.964 1.629 1.417 2.517 4.653 1.902 9.654-.593 4.844-4.101 5.158-4.748 5.368-.277.089-2.843.727-6.068.516 0 0-2.404 2.896-3.155 3.652-.119.12-.257.166-.348.144-.129-.031-.165-.185-.163-.408.003-.325.02-4.039.02-4.039-4.663-1.293-4.396-6.161-4.342-8.738.054-2.577.54-4.691 1.981-6.131 1.948-1.787 5.483-1.96 7.297-1.982zm.285 2.752a.444.444 0 0 0-.013.888c2.671.036 4.789 2.189 4.756 4.862a.444.444 0 0 0 .888.01c.039-3.162-2.469-5.718-5.631-5.76zm.645 1.805a.444.444 0 0 0-.067.886c1.613.122 2.825 1.525 2.707 3.139a.444.444 0 0 0 .886.065c.155-2.104-1.425-3.93-3.526-4.09zm-4.187.484c-.312.008-.651.147-.893.368-.476.433-.957 1.073-.997 1.751-.042.712.238 1.531.832 2.587 1.072 1.905 2.502 3.391 4.358 4.531 1.011.622 1.815.928 2.523.913.68-.014 1.337-.471 1.788-.931.23-.235.381-.566.401-.878.021-.333-.125-.672-.403-.879-.678-.503-1.417-1.016-2.159-1.484-.363-.229-.82-.202-1.157.068l-.671.537c-.241.193-.573.225-.847.081a7.448 7.448 0 0 1-2.617-2.617.785.785 0 0 1 .081-.847l.537-.671c.27-.337.297-.794.068-1.157-.468-.742-.981-1.481-1.484-2.159-.197-.266-.515-.412-.843-.403zm4.828 1.351a.444.444 0 0 0-.049.887c.644.036 1.138.587 1.104 1.231a.444.444 0 0 0 .887.047c.059-1.132-.81-2.102-1.942-2.165z" />
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/375296996119" target="_blank" rel="noopener noreferrer" class="nav__social-link" aria-label="WhatsApp">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <button class="btn btn--red btn--full open-modal-btn" type="button">Оставить заявку</button>
+                    </div>
+                </nav>
+    
+                <div class="header__actions">
+                    <div class="header__contacts">
+                        <a href="tel:+375293292431" class="header__phone">+375 (29) 329-24-31</a>
+                        <a href="tel:+375296996119" class="header__phone">+375 (29) 699-61-19</a>
+                    </div>
+                    <button class="btn btn--red open-modal-btn" type="button">Оставить заявку</button>
+                    <button class="burger" id="burgerBtn" aria-label="Открыть меню" type="button">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+    
+        <main>
+            <div class="hero-wrapper">
+                <section class="hero-intro">
+                    <div class="container hero-intro__container">
+                        <h1 class="hero-intro__title"> АВТОМОБИЛИ ИЗ КОРЕИ <b class="hero-intro__accent">ПОД КЛЮЧ</b><br>
+                            <span>БЕЗ ПОСРЕДНИКОВ И ПЕРЕПЛАТ</span>
+                        </h1>
+    
+                        <div class="hero-intro__stats">
+                            <div class="stat-pill stat-pill--accent">
+                                <span class="stat-pill__num" data-target="27">0</span>
+                                <span class="stat-pill__label">дней доставка</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-pill__num" data-target="3">0</span>
+                                <span class="stat-pill__label">года опыта</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-pill__num" data-target="150" data-suffix="+">0</span>
+                                <span class="stat-pill__label">привезённых авто</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    
+                <section class="hero" id="home">
+                    <div class="container hero__container">
+                        <div class="hero__content">
+                            <p class="hero__subtitle">
+                                Самая быстрая доставка в ваш город. Работаем также с аукционами и дилерами Европы, Китая и
+                                США.
+                            </p>
+                            <div class="hero__buttons">
+                                <button class="btn btn--red btn--lg open-modal-btn" type="button">Подобрать авто</button>
+                                <a href="#calculator" class="btn btn--outline-light btn--lg">Калькулятор</a>
+                            </div>
+                        </div>
+    
+                        <div class="hero__cars" aria-hidden="true">
+                            <img src="img/hero-car-1.webp" alt="BMW 5 Series" class="hero__car active">
+                            <img src="img/hero-car-2.webp" alt="Mercedes-Benz EQS" class="hero__car">
+                            <img src="img/hero-car-3.webp" alt="Genesis GV80" class="hero__car">
+                            <img src="img/hero-car-4.webp" alt="Kia Sportage" class="hero__car">
+                        </div>
+    
+                        <div class="hero__dots">
+                            <button class="dot active" type="button" aria-label="Слайд 1"></button>
+                            <button class="dot" type="button" aria-label="Слайд 2"></button>
+                            <button class="dot" type="button" aria-label="Слайд 3"></button>
+                            <button class="dot" type="button" aria-label="Слайд 4"></button>
+                        </div>
+                    </div>
+                </section>
+    
+                <form class="filter-bar" id="encarFilterForm">
+                    <div class="filter-bar__group">
+                        <label for="brandSelect">Марка</label>
+                        <select id="brandSelect">
+                            <option value="">Например, Hyundai</option>
+                            <optgroup label="Корейские марки">
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="Kia">Kia</option>
+                                <option value="Genesis">Genesis</option>
+                                <option value="KG Mobility">KG Mobility (SsangYong)</option>
+                                <option value="Renault Korea">Renault Korea</option>
+                            </optgroup>
+                            <optgroup label="Иномарки из Кореи">
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                <option value="Audi">Audi</option>
+                                <option value="Volkswagen">Volkswagen</option>
+                                <option value="Volvo">Volvo</option>
+                                <option value="Lexus">Lexus</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Porsche">Porsche</option>
+                            </optgroup>
+                            <option value="OTHER">Другая марка (весь каталог)</option>
+                        </select>
+                    </div>
+    
+                    <div class="filter-bar__group">
+                        <label for="modelSelect">Модель</label>
+                        <select id="modelSelect">
+                            <option value="">Выберите модель</option>
+                        </select>
+                    </div>
+    
+                    <div class="filter-bar__group">
+                        <label for="budgetSelect">Бюджет</label>
+                        <select id="budgetSelect">
+                            <option value="">Бюджет в $</option>
+                            <option value="10000">До $10 000</option>
+                            <option value="20000">До $20 000</option>
+                            <option value="30000">До $30 000</option>
+                            <option value="40000">До $40 000</option>
+                            <option value="50000">До $50 000</option>
+                            <option value="60000">До $60 000</option>
+                        </select>
+                    </div>
+    
+                    <button type="submit" class="btn btn--navy filter-bar__btn"> Найти на Encar
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+    
+            <section class="section benefits" id="about">
+                <div class="container">
+                    <div class="section-header">
+                        <div>
+                            <span class="eyebrow">ПОЧЕМУ ВЫБИРАЮТ НАС</span>
+                            <h2 class="section-title">О НАШЕЙ КОМПАНИИ</h2>
+                        </div>
+                    </div>
+            
+                    <div class="about-banner">
+                        <div class="about-banner__info">
+                            <p class="about-banner__lead">
+                                Мы — <b>Korea Auto Triumph</b>. Команда экспертов, которая организует прозрачный подбор и доставку
+                                проверенных автомобилей из-за рубежа на выгодных условиях.
+                            </p>
+                        </div>
+            
+                        <div class="about-banner__cards">
+                            <!-- Карточка 1 -->
+                            <div class="about-glass-card">
+                                <div class="about-glass-card__num">01</div>
+                                <h3 class="about-glass-card__title">Прямой импорт автомобилей под ключ</h3>
+                                <div class="about-glass-card__dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <p class="about-glass-card__text">
+                                    Работаем с ведущими аукционами, торговыми площадками и напрямую с официальными дилерами без
+                                    посредников.
+                                    Наши специалисты подберут и доставят для Вас любой понравившийся автомобиль.
+                                </p>
+                            </div>
+            
+                            <!-- Карточка 2 (Акцентная) -->
+                            <div class="about-glass-card about-glass-card--accent">
+                                <div class="about-glass-card__num">02</div>
+                                <h3 class="about-glass-card__title">Полный цикл оформления и логистики</h3>
+                                <div class="about-glass-card__dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <p class="about-glass-card__text">
+                                    Берём на себя весь процесс: от выкупа и застрахованной перевозки авто до таможенной очистки,
+                                    получения
+                                    всех необходимых документов и подготовки к постановке на учёт.
+                                </p>
+                            </div>
+            
+                            <!-- Карточка 3 -->
+                            <div class="about-glass-card">
+                                <div class="about-glass-card__num">03</div>
+                                <h3 class="about-glass-card__title">Покупка автомобиля без рисков</h3>
+                                <div class="about-glass-card__dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <p class="about-glass-card__text">
+                                    Проводим тщательную диагностику каждого автомобиля перед покупкой: предоставляем подробные фото-
+                                    и
+                                    видеоотчёты, проверяем юридическую чистоту и контролируем каждый этап сделки.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="about-banner__dots" id="aboutBannerDots" aria-label="Навигация по преимуществам">
+                        <button type="button" class="about-dot active" aria-label="Слайд 1"></button>
+                        <button type="button" class="about-dot" aria-label="Слайд 2"></button>
+                        <button type="button" class="about-dot" aria-label="Слайд 3"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUSTOMS CALCULATOR SECTION (Таможенный калькулятор) -->
+            <section class="section calc-section" id="calculator">
+                <div class="container">
+                    <div class="section-header">
+                        <div>
+                            <span class="eyebrow">РАСЧЁТ РАСТАМОЖКИ В БЕЛАРУСИ</span>
+                            <h2 class="section-title">ТАМОЖЕННЫЙ КАЛЬКУЛЯТОР</h2>
+                        </div>
+                        <p class="section-header__desc">
+                            Оперативный расчёт таможенной пошлины, сборов и стоимости договора с учётом актуальных ставок РБ и Указа
+                            №140.
+                        </p>
+                    </div>
+            
+                    <div class="calc-card">
+                        <!-- Левая колонка: параметры автомобиля -->
+                        <div class="calc-card__inputs">
+                            <div class="calc-row-2">
+                                <div class="calc-field">
+                                    <label class="calc-label">Откуда везём авто</label>
+                                    <div class="calc-pills calc-pills--wrap" data-group="origin">
+                                        <button type="button" class="calc-pill active" data-value="korea">Корея</button>
+                                        <button type="button" class="calc-pill" data-value="europe">Европа</button>
+                                        <button type="button" class="calc-pill" data-value="china">Китай</button>
+                                        <button type="button" class="calc-pill" data-value="usa">США</button>
+                                    </div>
+                                </div>
+            
+                                <div class="calc-field">
+                                    <label class="calc-label">Возраст авто</label>
+                                    <div class="calc-pills calc-pills--wrap" data-group="age">
+                                        <button type="button" class="calc-pill" data-value="under3">До 3 лет</button>
+                                        <button type="button" class="calc-pill active" data-value="3to5">От 3 до 5 лет</button>
+                                        <button type="button" class="calc-pill" data-value="over5">Старше 5 лет</button>
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="calc-field">
+                                <label class="calc-label">Тип двигателя</label>
+                                <div class="calc-pills calc-pills--wrap" data-group="engine">
+                                    <button type="button" class="calc-pill active" data-value="petrol">Бензиновый</button>
+                                    <button type="button" class="calc-pill" data-value="diesel">Дизельный</button>
+                                    <button type="button" class="calc-pill" data-value="hybrid">Гибридный</button>
+                                    <button type="button" class="calc-pill" data-value="electric">Электрический</button>
+                                </div>
+                            </div>
+            
+                            <div class="calc-row-2">
+                                <div class="calc-field" id="calcVolumeField">
+                                    <label class="calc-label" for="calcVolume">Объём двигателя, см³</label>
+                                    <div class="calc-input-wrap">
+                                        <input type="number" id="calcVolume" min="500" max="7000" step="1"
+                                            placeholder="Например, 1998">
+                                        <span class="calc-input-suffix">см³</span>
+                                    </div>
+                                </div>
+            
+                                <div class="calc-field">
+                                    <label class="calc-label" for="calcPrice">Цена автомобиля</label>
+                                    <div class="calc-price-group">
+                                        <input type="number" id="calcPrice" min="1000" max="500000" step="100"
+                                            placeholder="Например, 22000">
+                                        <div class="calc-curr-switch" data-group="inputCurrency">
+                                            <button type="button" class="calc-curr-btn active" data-value="USD">$</button>
+                                            <button type="button" class="calc-curr-btn" data-value="EUR">€</button>
+                                            <button type="button" class="calc-curr-btn" data-value="BYN">Б</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="calc-bottom-bar">
+                                <label class="calc-toggle">
+                                    <input type="checkbox" id="calcUkaz140">
+                                    <span class="calc-toggle__track"></span>
+                                    <span class="calc-toggle__text">Льготная растаможка (Указ №140 — 50%)</span>
+                                </label>
+            
+                                <div class="calc-actions">
+                                    <button type="button" class="btn calc-btn-apply" id="calcApplyBtn">Рассчитать</button>
+                                    <button type="button" class="calc-btn-reset" id="calcResetBtn">Сбросить</button>
+                                </div>
+                            </div>
+            
+                            <p class="calc-note">
+                                <b>Важно!</b> Таможенные платежи рассчитываются в BYN по официальному курсу НБРБ на дату регистрации
+                                декларации. Для точного расчёта под ключ оставьте заявку менеджеру.
+                            </p>
+            
+                            <div class="calc-cta-row">
+                                <button type="button" class="btn calc-btn-cta" id="calcLeadBtn">Оставить заявку</button>
+                            </div>
+                        </div>
+            
+                        <!-- Правая колонка: детализация расчёта -->
+                        <div class="calc-card__result">
+                            <div class="calc-result-head">
+                                <h3 class="calc-result-title">Расчёт стоимости</h3>
+                                <div class="calc-out-curr" data-group="outputCurrency">
+                                    <button type="button" class="calc-out-btn active" data-value="USD">USD</button>
+                                    <button type="button" class="calc-out-btn" data-value="EUR">EUR</button>
+                                    <button type="button" class="calc-out-btn" data-value="BYN">BYN</button>
+                                </div>
+                            </div>
+            
+                            <div class="calc-breakdown">
+                                <div class="calc-line">
+                                    <div class="calc-line__info">
+                                        <div class="calc-line__title">Таможенная пошлина</div>
+                                        <div class="calc-line__desc">
+                                            Авто до 3 лет — 48% от стоимости. Старше — ставка за см³ объёма, она растёт с возрастом
+                                            и объёмом. Электромобили — 15% от цены. Льготная растаможка — половина полной пошлины.
+                                        </div>
+                                    </div>
+                                    <div class="calc-line__val" id="resDuty">—</div>
+                                </div>
+            
+                                <div class="calc-line">
+                                    <div class="calc-line__info">
+                                        <div class="calc-line__title">Услуги СВХ, таможенный и утиль сбор</div>
+                                    </div>
+                                    <div class="calc-line__val" id="resSvh">$650</div>
+                                </div>
+            
+                                <div class="calc-line">
+                                    <div class="calc-line__info">
+                                        <div class="calc-line__title">Договор компании</div>
+                                    </div>
+                                    <div class="calc-line__val" id="resContract">$250</div>
+                                </div>
+                            </div>
+            
+                            <div class="calc-total-box">
+                                <div class="calc-total-box__top">
+                                    <span class="calc-total-box__label">Итоговая стоимость таможенных платежей и услуг</span>
+                                    <span class="calc-total-box__sum" id="resTotal">—</span>
+                                </div>
+                                <p class="calc-total-box__hint">
+                                    Таможенная пошлина плюс услуги СВХ, таможенный, утилизационный сборы и договор компании. Точная
+                                    сумма зависит от курса НБРБ на дату оформления.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <section class="section cars" id="catalog">
+                <div class="container">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Популярные авто</h2>
+                        </div>
+                        <div class="cars__header-actions">
+                            <a href="https://global.encar.com/gate" target="_blank" rel="noopener noreferrer" class="btn cars__encar-btn">
+                                Смотреть все на Encar
+                            </a>
+                            <div class="slider-arrows">
+                                <button type="button" class="arrow-btn is-disabled" id="carsPrev"
+                                    aria-label="Предыдущие автомобили">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="19" y1="12" x2="5" y2="12" />
+                                        <polyline points="12 19 5 12 12 5" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="arrow-btn" id="carsNext" aria-label="Следующие автомобили">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                        <polyline points="12 5 19 12 12 19" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="cars__grid" id="carsGrid"></div>
+            
+                    <p class="cars__note">Фотографии предоставлены для примера.</p>
+                    <div class="cars__dots" id="carsDots" aria-label="Навигация по автомобилям"></div>
+                </div>
+            </section>
+
+            <section class="section process-section" id="process">
+                <div class="container">
+                    <div class="section-header section-header--align-end">
+                        <div>
+                            <span class="eyebrow">КАК МЫ РАБОТАЕМ</span>
+                            <h2 class="section-title">ЭТАПЫ РАБОТЫ</h2>
+                        </div>
+                        <p class="section-header__desc">
+                            Весь путь от подбора до выдачи ключей в вашем городе занимает 27–35 дней. Каждый этап прозрачен и
+                            зафиксирован в договоре.
+                        </p>
+                    </div>
+            
+                    <div class="process-grid">
+                        <!-- Шаг 1 -->
+                        <div class="process-card">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 1</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Заявка и консультация</h3>
+                                <p class="process-card__desc">
+                                    Оставляете заявку на сайте — мы связываемся с вами, уточняем пожелания и бюджет, рассчитываем стоимость
+                                    под ключ и отвечаем на вопросы.
+                                </p>
+                            </div>
+                            <img src="img/step-1.png" alt="Заявка и консультация" class="process-card__img process-card__img--s1">
+                        </div>
+                    
+                        <!-- Шаг 2 (Синяя маска на фоне, светлая плашка текста) -->
+                        <div class="process-card process-card--navy">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 2</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Подбор вариантов</h3>
+                                <p class="process-card__desc">
+                                    Анализируем рынок, отбираем подходящие автомобили на зарубежных площадках и готовим несколько лучших
+                                    вариантов под ваш запрос.
+                                </p>
+                            </div>
+                            <img src="img/step-2.png" alt="Подбор вариантов" class="process-card__img process-card__img--s2">
+                        </div>
+                    
+                        <!-- Шаг 3 -->
+                        <div class="process-card">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 3</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Проверка автомобиля</h3>
+                                <p class="process-card__desc">
+                                    Выбранное авто проходит осмотр на месте: делаем фото- и видеоотчёты, замеряем кузов толщиномером,
+                                    проверяем технику и юридическую историю.
+                                </p>
+                            </div>
+                            <img src="img/step-3.png" alt="Проверка автомобиля" class="process-card__img process-card__img--s3">
+                        </div>
+                    
+                        <!-- Шаг 4 (Графитовая маска на фоне, светлая плашка текста) -->
+                        <div class="process-card process-card--slate">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 4</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Договор и выкуп</h3>
+                                <p class="process-card__desc">
+                                    После согласования заключаем официальный договор, фиксируем конечную цену без скрытых доплат и безопасно
+                                    выкупаем автомобиль.
+                                </p>
+                            </div>
+                            <img src="img/step-4.png" alt="Договор и выкуп" class="process-card__img process-card__img--s4">
+                        </div>
+                    
+                        <!-- Шаг 5 -->
+                        <div class="process-card">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 5</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Подготовка документов</h3>
+                                <p class="process-card__desc">
+                                    Оформляем экспортные документы, рассчитываем таможенные платежи и подготавливаем полный пакет для
+                                    получения ЭПТС и СБКТС.
+                                </p>
+                            </div>
+                            <img src="img/step-5.png" alt="Подготовка документов" class="process-card__img process-card__img--s5">
+                        </div>
+                    
+                        <!-- Шаг 6 (Широкий, графитовая маска на фоне, светлая плашка текста) -->
+                        <div class="process-card process-card--wide process-card--slate">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 6</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Доставка автомобиля</h3>
+                                <p class="process-card__desc">
+                                    Организуем безопасную перевозку морем и автовозом до вашего города без посредников с фотоотчётами и
+                                    контролем логистики на каждом этапе.
+                                </p>
+                            </div>
+                            <img src="img/step-6.png" alt="Доставка автомобиля" class="process-card__img process-card__img--s6">
+                        </div>
+                    
+                        <!-- Шаг 7 (Широкий, светлая маска и светлая плашка текста) -->
+                        <div class="process-card process-card--wide">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 7</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Таможня и учёт</h3>
+                                <p class="process-card__desc">
+                                    Сопровождаем таможенную очистку, получение свидетельств и при необходимости помогаем с постановкой
+                                    автомобиля на учёт в ГАИ.
+                                </p>
+                            </div>
+                            <img src="img/step-7.png" alt="Таможня и учёт" class="process-card__img process-card__img--s7">
+                        </div>
+                    
+                        <!-- Шаг 8 (Широкий, синяя маска и синяя плашка текста) -->
+                        <div class="process-card process-card--wide process-card--navy process-card--final">
+                            <div class="process-card__top">
+                                <span class="process-badge"><i></i> Шаг 8</span>
+                            </div>
+                            <div class="process-card__body">
+                                <h3 class="process-card__title">Передача автомобиля</h3>
+                                <p class="process-card__desc">
+                                    Вручаем полностью готовый автомобиль в вашем городе, передаём финальный пакет документов и поздравляем с
+                                    покупкой.
+                                </p>
+                            </div>
+                            <img src="img/step-8.png" alt="Передача автомобиля" class="process-card__img process-card__img--s8">
+                        </div>
+                    </div>
+
+                    <div class="process-dots" id="processDots" aria-label="Навигация по этапам работы">
+                        <button type="button" class="process-dot active" aria-label="Шаг 1"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 2"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 3"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 4"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 5"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 6"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 7"></button>
+                        <button type="button" class="process-dot" aria-label="Шаг 8"></button>
+                    </div>
+                </div>
+            </section>
+    
+            <section class="section gallery" id="blog">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Видеообзоры автомобилей</h2>
+                        <div class="slider-arrows">
+                            <button type="button" class="arrow-btn" id="galleryPrev" aria-label="Предыдущие видео">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6" />
+                                </svg>
+                            </button>
+                            <button type="button" class="arrow-btn" id="galleryNext" aria-label="Следующие видео">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+            
+                    <div class="gallery__grid" id="galleryGrid"></div>
+            
+                    <div class="gallery__dots" id="galleryDots"></div>
+                </div>
+            </section>
+    
+            <section class="section reviews-section" id="trust">
+                <div class="container">
+                    <div class="section-header section-header--align-end">
+                        <div>
+                            <span class="eyebrow">НЕЗАВИСИМЫЕ ОЦЕНКИ</span>
+                            <h2 class="section-title">ЧТО ГОВОРЯТ НАШИ КЛИЕНТЫ</h2>
+                        </div>
+                        <div class="slider-arrows">
+                            <button type="button" class="arrow-btn is-disabled" id="reviewsPrev" aria-label="Предыдущие отзывы">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="19" y1="12" x2="5" y2="12" />
+                                    <polyline points="12 19 5 12 12 5" />
+                                </svg>
+                            </button>
+                            <button type="button" class="arrow-btn" id="reviewsNext" aria-label="Следующие отзывы">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reviews-track" id="reviewsTrack"></div>
+
+                    <div class="reviews-dots" id="reviewsDots" aria-label="Навигация по отзывам"></div>
+                </div>
+            </section>
+    
+            <section class="section" id="cta">
+                <div class="container">
+                    <div class="cta-banner">
+                        <div class="cta-banner__media">
+                            <img src="img/cta-bmw.png" alt="Подбор автомобиля из Кореи" class="cta-banner__img">
+                        </div>
+
+                        <div class="cta-banner__content">
+                            <div class="cta-banner__head">
+                                <h2 class="cta-banner__title">ГОТОВЫ ПОДОБРАТЬ АВТОМОБИЛЬ?</h2>
+                                <p class="cta-banner__text">
+                                    Оставьте заявку — эксперт свяжется с вами и подберет 3–5 проверенных вариантов из Кореи, Европы, Китая или США с полным расчётом цены под ключ.
+                                </p>
+                            </div>
+
+                            <form class="cta-banner__form" id="ctaForm">
+                                <div class="cta-banner__inputs">
+                                    <input type="text" name="name" placeholder="Ваше имя" required>
+                                    <input type="tel" name="phone" placeholder="Номер телефона" required>
+                                </div>
+                                <button type="submit" class="btn btn--white cta-banner__submit">Отправить заявку</button>
+                                <label class="cta-banner__agree">
+                                    <input type="checkbox" required>
+                                    <span>Я даю согласие на обработку своих <a href="docs/privacy.pdf" target="_blank">персональных данных</a></span>
+                                </label>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    
+        <footer class="footer" id="contacts">
+            <div class="container">
+                <div class="footer__top">
+                    <div class="footer__contacts-col">
+                        <div class="footer__phones">
+                            <a href="tel:+375293292431" class="footer__phone">+375 (29) 329-24-31</a>
+                            <a href="tel:+375296996119" class="footer__phone">+375 (29) 699-61-19</a>
+                        </div>
+                        <a href="mailto:6996119@mail.ru" class="footer__email">6996119@mail.ru</a>
+    
+                        <div class="footer__messengers">
+                            <a href="https://t.me/Auto_Triumph_lead_bot" target="_blank" rel="noopener noreferrer" class="footer__msg-pill">Telegram</a>
+                            <a href="https://wa.me/375296996119." target="_blank" rel="noopener noreferrer" class="footer__msg-pill">WhatsApp</a>
+                            <a href="viber://chat?number=%2B375296996119" class="footer__msg-pill viber-smart-link">Viber</a>  
+                            <a href="https://www.instagram.com/auto.triumf?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw=="
+                                target="_blank" rel="noopener noreferrer" class="footer__msg-pill">Instagram</a>
+                        </div>
+                    </div>
+    
+                    <div class="footer__nav-cols">
+                        <div>
+                            <h4 class="footer__heading">Каталог</h4>
+                            <ul class="footer__list">
+                                <li><a href="#catalog">Каталог авто</a></li>
+                                <li><a href="#process">Как купить</a></li>
+                                <li><a href="#calculator">Доставка и расчёт</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="footer__heading">Навигация</h4>
+                            <ul class="footer__list">
+                                <li><a href="#about">О компании</a></li>
+                                <li><a href="#blog">Видеообзоры</a></li>
+                                <li><a href="#process">Этапы работы</a></li>
+                                <li><a href="#trust">Отзывы клиентов</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="footer__heading">Документы</h4>
+                            <ul class="footer__list">
+                                <li><a href="docs/dogovor.pdf" target="_blank">Договор оказания услуг</a></li>
+                                <li><a href="docs/privacy.pdf" target="_blank">Политика конфиденциальности</a></li>
+                                <li><a href="#contacts" class="open-modal-btn">Оставить заявку</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="footer__middle">
+                    <div>
+                        <a href="#" class="logo logo--footer">
+                            <img src="img/logo-icon.png" alt="Korea Auto Triumph" class="logo__img">
+                            <span class="logo__text">
+                                <span class="logo-color-navy">Korea</span>
+                                <span class="logo-color-black">Auto</span>
+                                <span class="logo-color-red">Triumph</span>
+                            </span>
+                        </a>
+                    </div>
+                
+                    <div class="footer__meta">
+                        <span>220086, Республика Беларусь,</span>
+                        <span>г. Минск, ул. Калиновского, 68а</span>
+                    </div>
+                
+                    <div class="footer__meta">
+                        <span>УНП: 690801446</span>
+                        <a href="docs/dogovor.pdf" target="_blank" rel="noopener noreferrer" class="footer__doc-link">Договор оказания
+                            услуг</a>
+                    </div>
+                
+                    <div class="footer__meta">
+                        <span>ОДО «САМТОН»</span>
+                        <a href="docs/privacy.pdf" target="_blank" rel="noopener noreferrer" class="footer__doc-link">Политика
+                            конфиденциальности</a>
+                    </div>
+                </div>
+    
+                <div class="footer__bottom">
+                    <span>Информация на сайте не является публичной офертой и носит исключительно ознакомительный,
+                        консультативный характер</span>
+                    <span>© 2026 Korea Auto Triumph</span>
+                </div>
+            </div>
+        </footer>
+    
+        <div class="modal" id="requestModal">
+            <div class="modal__overlay" id="modalOverlay"></div>
+            <div class="modal__content">
+                <button class="modal__close" id="closeModalBtn" type="button" aria-label="Закрыть">&times;</button>
+                <h2 class="modal__title">Оставить заявку</h2>
+                <p class="modal__subtitle" id="modalCarInfo">Заполните форму, и наш менеджер свяжется с вами в течение 15
+                    минут.</p>
+    
+                <form class="modal__form" id="leadForm">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                    <input type="tel" name="phone" placeholder="Номер телефона" required>
+                    <input type="text" name="car" placeholder="Интересует автомобиль">
+                    <div class="messenger-selector">
+                        <span class="messenger-selector__label">Где удобнее получить ответ:</span>
+                        <div class="messenger-selector__grid">
+                            <!-- Звонок -->
+                            <label class="messenger-option" title="Звонок по телефону">
+                                <input type="radio" name="messenger" value="Звонок" checked>
+                                <span class="messenger-icon messenger-icon--phone">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </span>
+                            </label>
+    
+                            <!-- Telegram -->
+                            <label class="messenger-option" title="Telegram">
+                                <input type="radio" name="messenger" value="Telegram">
+                                <span class="messenger-icon messenger-icon--tg">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                    </svg>
+                                </span>
+                            </label>
+    
+                            <!-- Viber -->
+                            <label class="messenger-option" title="Viber">
+                                <input type="radio" name="messenger" value="Viber">
+                                <span class="messenger-icon messenger-icon--viber">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.679.633 9.739c-.066 3.06-.146 8.798 5.401 10.354h.005l-.005 2.371s-.037.96.597 1.155c.764.238 1.215-.49 1.946-1.273.401-.43.956-1.066 1.375-1.552 3.79.318 6.705-.411 7.037-.519.766-.248 5.101-.805 5.805-6.564.728-5.94-.353-9.69-2.299-11.38l-.002-.001C18.678.663 14.357-.016 11.398.002zm.062 1.883c2.473-.015 6.082.55 7.624 1.964 1.629 1.417 2.517 4.653 1.902 9.654-.593 4.844-4.101 5.158-4.748 5.368-.277.089-2.843.727-6.068.516 0 0-2.404 2.896-3.155 3.652-.119.12-.257.166-.348.144-.129-.031-.165-.185-.163-.408.003-.325.02-4.039.02-4.039-4.663-1.293-4.396-6.161-4.342-8.738.054-2.577.54-4.691 1.981-6.131 1.948-1.787 5.483-1.96 7.297-1.982zm.285 2.752a.444.444 0 0 0-.013.888c2.671.036 4.789 2.189 4.756 4.862a.444.444 0 0 0 .888.01c.039-3.162-2.469-5.718-5.631-5.76zm.645 1.805a.444.444 0 0 0-.067.886c1.613.122 2.825 1.525 2.707 3.139a.444.444 0 0 0 .886.065c.155-2.104-1.425-3.93-3.526-4.09zm-4.187.484c-.312.008-.651.147-.893.368-.476.433-.957 1.073-.997 1.751-.042.712.238 1.531.832 2.587 1.072 1.905 2.502 3.391 4.358 4.531 1.011.622 1.815.928 2.523.913.68-.014 1.337-.471 1.788-.931.23-.235.381-.566.401-.878.021-.333-.125-.672-.403-.879-.678-.503-1.417-1.016-2.159-1.484-.363-.229-.82-.202-1.157.068l-.671.537c-.241.193-.573.225-.847.081a7.448 7.448 0 0 1-2.617-2.617.785.785 0 0 1 .081-.847l.537-.671c.27-.337.297-.794.068-1.157-.468-.742-.981-1.481-1.484-2.159-.197-.266-.515-.412-.843-.403zm4.828 1.351a.444.444 0 0 0-.049.887c.644.036 1.138.587 1.104 1.231a.444.444 0 0 0 .887.047c.059-1.132-.81-2.102-1.942-2.165z" />
+                                    </svg>
+                                </span>
+                            </label>
+    
+                            <!-- WhatsApp -->
+                            <label class="messenger-option" title="WhatsApp">
+                                <input type="radio" name="messenger" value="WhatsApp">
+                                <span class="messenger-icon messenger-icon--wa">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z" />
+                                    </svg>
+                                </span>
+                            </label>
+    
+                            <!-- Instagram -->
+                            <label class="messenger-option" title="Instagram">
+                                <input type="radio" name="messenger" value="Instagram">
+                                <span class="messenger-icon messenger-icon--ig">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="instagram-field" id="instagramField" style="display: none;">
+                        <input type="text" id="instagramInput" name="instagram"
+                            placeholder="Ваш ник в Instagram (например, @alex_auto)">
+                    </div>
+                    <label class="modal__agree">
+                        <input type="checkbox" required>
+                        <span>Я даю согласие на обработку своих <a href="docs/privacy.pdf" target="_blank">персональных данных</a></span>
+                    </label>
+                    <button type="submit" class="btn btn--red btn--full">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ONLINE CHAT WIDGET -->
+        <div class="jivo-chat" id="jivoChat">
+            <button type="button" class="jivo-chat__bar" id="jivoChatBar" aria-label="Открыть чат">
+                <span class="jivo-chat__bar-text">Напишите нам, мы онлайн!</span>
+                <span class="jivo-chat__corner-dot" aria-hidden="true"></span>
+            </button>
+        
+            <!-- Открытое окно чата -->
+            <div class="jivo-chat__box" id="jivoChatBox" aria-hidden="true">
+                <button type="button" class="jivo-chat__close" id="jivoChatClose" aria-label="Закрыть чат">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+        
+                <div class="jivo-chat__card">
+                    <div class="jivo-chat__head">
+                        <div class="jivo-chat__title">Напишите ваше сообщение</div>
+                        <div class="jivo-chat__subtitle">Операторы онлайн!</div>
+                        <span class="jivo-chat__corner-dot" aria-hidden="true"></span>
+                    </div>
+        
+                    <div class="jivo-chat__body" id="jivoChatMessages">
+                        <div class="jivo-chat__spacer"></div>
+                        <div class="jivo-chat__pills" id="jivoChatPills">
+                            <button type="button" class="jivo-pill" data-text="Здравствуйте!">Здравствуйте!</button>
+                            <button type="button" class="jivo-pill" data-text="Хочу узнать цену">Хочу узнать цену</button>
+                            <button type="button" class="jivo-pill" data-text="Нужен подбор авто">Нужен подбор авто</button>
+                        </div>
+                    </div>
+        
+                    <form class="jivo-chat__footer" id="jivoChatForm">
+                        <div class="jivo-chat__input-row">
+                            <input type="text" id="jivoChatInput" placeholder="Введите сообщение" autocomplete="off" required>
+                            <button type="submit" class="jivo-chat__send" id="jivoChatSend" aria-label="Отправить">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="19" x2="12" y2="5" />
+                                    <polyline points="5 12 12 5 19 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIDEO PLAYER MODAL -->
+        <div class="video-modal" id="videoModal" aria-hidden="true">
+            <div class="video-modal__overlay" id="videoModalOverlay"></div>
+            <div class="video-modal__content">
+                <button type="button" class="video-modal__close" id="videoModalClose"
+                    aria-label="Закрыть видео">&times;</button>
+                <video id="videoModalPlayer" controls playsinline disablepictureinpicture controlslist="nodownload"></video>
+            </div>
+        </div>
+
+        <script src="js/script.js"></script>
+    </body>
+    
+</html>
