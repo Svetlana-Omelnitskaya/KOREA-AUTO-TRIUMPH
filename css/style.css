@@ -585,6 +585,7 @@ select {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-width: 0;
 }
 
 .filter-bar__group label {
@@ -596,6 +597,7 @@ select {
 
 .filter-bar__group select {
     height: 40px;
+    width: 100%;
     padding: 0 12px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -604,6 +606,7 @@ select {
     background-color: var(--color-white);
     outline: none;
     cursor: pointer;
+    transition: border-color 0.2s ease;
 }
 
 .filter-bar__group select:focus {
@@ -4815,6 +4818,55 @@ select {
     border-bottom-left-radius: 4px;
 }
 
+.jivo-welcome {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 92%;
+}
+
+.jivo-welcome__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #193263;
+    color: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.jivo-welcome__bubble {
+    background-color: #f1f3f6;
+    border-radius: 16px 16px 16px 4px;
+    padding: 10px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.jivo-welcome__name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #9ca3af;
+    line-height: 1.2;
+}
+
+.jivo-welcome__text {
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: #1f2937;
+}
+
+.jivo-welcome__time {
+    align-self: flex-end;
+    font-size: 11px;
+    color: #9ca3af;
+    line-height: 1;
+    margin-top: 2px;
+}
+
 /* Светящиеся тепло-серые таблетки быстрых сообщений */
 .jivo-chat__pills {
     display: flex;
@@ -4909,6 +4961,203 @@ select {
     }
 }
 
+/* Мобильный триггер (скрыт на ПК) */
+.jivo-chat__mobile-trigger {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .jivo-chat {
+        right: 16px;
+        bottom: 18px;
+    }
+
+    /* На мобильных прячем широкую десктопную плашку */
+    .jivo-chat__bar {
+        display: none !important;
+    }
+
+    .jivo-chat__mobile-trigger {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .jivo-chat.is-open .jivo-chat__mobile-trigger {
+        display: none;
+    }
+
+    /* 1. Всплывающая карточка сообщения (появляется первой через 30 сек) */
+    .jivo-chat__bubble {
+        display: none;
+        position: relative;
+        width: min(295px, calc(100vw - 32px));
+        background-color: var(--color-white);
+        border: 1px solid rgba(25, 50, 99, 0.1);
+        border-radius: 16px;
+        padding: 14px 32px 15px 16px;
+        box-shadow: 0 12px 32px rgba(12, 33, 87, 0.18);
+        cursor: pointer;
+        animation: jivoSlideUp 0.3s ease;
+    }
+
+    .jivo-chat__bubble.is-visible {
+        display: block;
+    }
+
+    .jivo-chat__bubble-head {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 8px;
+    }
+
+    .jivo-chat__bubble-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: #193263;
+        color: var(--color-white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .jivo-chat__bubble-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .jivo-chat__bubble-text {
+        font-size: 13.5px;
+        line-height: 1.42;
+        font-weight: 500;
+        color: #1f2937;
+        margin: 0;
+    }
+
+    .jivo-chat__bubble-close {
+        position: absolute;
+        top: 8px;
+        right: 9px;
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        color: #9ca3af;
+        font-size: 19px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 2. Круглая кнопка с белым облачком (хвостик вверх вправо) — появляется после закрытия карточки */
+    .jivo-chat__fab {
+        display: none;
+        position: relative;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #193263 0%, #12254b 100%);
+        border: none;
+        color: var(--color-white);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(12, 33, 87, 0.34);
+        animation: jivoSlideUp 0.25s ease;
+    }
+
+    .jivo-chat__fab.is-visible {
+        display: inline-flex;
+    }
+
+    .jivo-chat__fab:active {
+        transform: scale(0.94);
+    }
+
+    .jivo-chat__fab-icon {
+        transform: scaleY(-1);
+        display: block;
+    }
+
+    /* Красный бейдж «1» в правом верхнем углу */
+    .jivo-chat__badge {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        min-width: 21px;
+        height: 21px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background-color: #c22834;
+        border: 2px solid var(--color-white);
+        color: var(--color-white);
+        font-size: 11.5px;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 8px rgba(194, 40, 52, 0.45);
+    }
+
+    .jivo-chat__badge.is-hidden {
+        display: none;
+    }
+
+    /* 3. Компактное открытое окно переписки */
+    .jivo-chat__box {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+        gap: 6px;
+    }
+
+    .jivo-chat__card {
+        width: min(315px, calc(100vw - 32px));
+        border-radius: 16px;
+    }
+
+    .jivo-chat__head {
+        padding: 12px 16px;
+    }
+
+    .jivo-chat__title {
+        font-size: 14px;
+    }
+
+    .jivo-chat__subtitle {
+        font-size: 12px;
+    }
+
+    .jivo-chat__body {
+        height: 175px;
+        padding: 12px 14px;
+        gap: 8px;
+    }
+
+    .jivo-pill {
+        padding: 6px 12px;
+        font-size: 12.5px;
+    }
+
+    .jivo-chat__footer {
+        padding: 8px 12px 10px;
+    }
+
+    .jivo-chat__close {
+        margin-top: 0;
+        width: 32px;
+        height: 32px;
+        background-color: var(--color-white);
+        box-shadow: 0 4px 12px rgba(12, 33, 87, 0.18);
+    }
+}
+
 /* ==========================================================================
    VIDEO MODAL PLAYER (ВСПЛЫВАЮЩИЙ ПЛЕЕР ДЛЯ ВИДЕООБЗОРОВ)
    ========================================================================== */
@@ -4981,7 +5230,7 @@ select {
     transform: scale(1.06);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 484px) {
     .video-modal {
         padding: 0;
     }

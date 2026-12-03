@@ -160,7 +160,7 @@
                                 <option value="Toyota">Toyota</option>
                                 <option value="Porsche">Porsche</option>
                             </optgroup>
-                            <option value="OTHER">Другая марка (весь каталог)</option>
+                            <option value="">Другая марка (весь каталог)</option>
                         </select>
                     </div>
     
@@ -170,7 +170,6 @@
                             <option value="">Выберите модель</option>
                         </select>
                     </div>
-    
                     <div class="filter-bar__group">
                         <label for="budgetSelect">Бюджет</label>
                         <select id="budgetSelect">
@@ -883,6 +882,21 @@
                     </div>
         
                     <div class="jivo-chat__body" id="jivoChatMessages">
+                        <div class="jivo-welcome">
+                            <span class="jivo-welcome__avatar" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <div class="jivo-welcome__bubble">
+                                <div class="jivo-welcome__name">Онлайн-консультант</div>
+                                <div class="jivo-welcome__text">Подбираете авто под ключ? Мы поможем разобраться в этапах и условиях доставки.
+                                </div>
+                                <span class="jivo-welcome__time" id="jivoWelcomeTime">12:00</span>
+                            </div>
+                        </div>
                         <div class="jivo-chat__spacer"></div>
                         <div class="jivo-chat__pills" id="jivoChatPills">
                             <button type="button" class="jivo-pill" data-text="Здравствуйте!">Здравствуйте!</button>
@@ -905,6 +919,33 @@
                     </form>
                 </div>
             </div>
+        <div class="jivo-chat__mobile-trigger" id="jivoMobileTrigger">
+            <div class="jivo-chat__bubble" id="jivoChatBubble" role="button" tabindex="0">
+                <button type="button" class="jivo-chat__bubble-close" id="jivoBubbleClose"
+                    aria-label="Скрыть сообщение">&times;</button>
+                <div class="jivo-chat__bubble-head">
+                    <span class="jivo-chat__bubble-avatar" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <span class="jivo-chat__bubble-name">Онлайн-консультант</span>
+                </div>
+                <p class="jivo-chat__bubble-text">Подбираете авто под ключ? Мы поможем разобраться в этапах и условиях доставки.
+                </p>
+            </div>
+        
+            <button type="button" class="jivo-chat__fab" id="jivoChatFab" aria-label="Открыть онлайн-чат">
+                <svg class="jivo-chat__fab-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                        d="M12 3.5C6.75 3.5 2.5 7.2 2.5 11.75C2.5 16.3 6.75 20 12 20C14.1 20 16.05 19.4 17.65 18.4C18.85 19.15 20.4 19.35 21.45 19.15C21.65 19.1 21.75 18.85 21.6 18.7C20.9 17.95 20.55 16.95 20.55 15.95C21.15 14.7 21.5 13.25 21.5 11.75C21.5 7.2 17.25 3.5 12 3.5Z"
+                        fill="white" />
+                </svg>
+                <span class="jivo-chat__badge" id="jivoChatBadge">1</span>
+            </button>
+        </div>
         </div>
 
         <!-- VIDEO PLAYER MODAL -->

@@ -1157,18 +1157,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const maxPriceManWon = Math.round((usd * 1380) / 10000);
                 const carTypeFlag = brandData && brandData.type === 'for' ? 'N' : 'Y';
 
-                let innerQuery = `Hidden.N._.CarType.${carTypeFlag}._.(Price.range(..${maxPriceManWon}))`;
+                let conditions = ['Hidden.N'];
+
                 if (brandData) {
                     let carPart = `Manufacturer.${brandData.maker}`;
                     if (selectedModel && brandData.models[selectedModel]) {
                         carPart += `._.(C.ModelGroup.${brandData.models[selectedModel]})`;
                     }
-                    innerQuery = `Hidden.N._.(C.CarType.${carTypeFlag}._.(C.${carPart}))._.(Price.range(..${maxPriceManWon}))`;
+                    conditions.push(`(C.CarType.${carTypeFlag}._.(C.${carPart}))`);
+                } else {
+                    conditions.push(`CarType.${carTypeFlag}`);
                 }
+                
+                conditions.push(`(Price.range(..${maxPriceManWon}))`);
 
                 const searchPayload = JSON.stringify({
                     type: 'car',
-                    action: `(And.${innerQuery})`,
+                    action: `(And.${conditions.join('._.')})`,
                     toggle: {},
                     layer: '',
                     sort: 'ModifiedDate'
@@ -1731,10 +1736,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // 16. Онлайн-чат 24/7 (звук уведомления + автооткрытие через 30 сек + Telegram)
+        // 16. Онлайн-чат 24/7 (на мобильном: сначала карточка сообщения через 30 сек, при закрытии — иконка с «1»)
     const jivoChat = document.getElementById('jivoChat');
     if (jivoChat) {
         const jivoBar = document.getElementById('jivoChatBar');
+        const jivoFab = document.getElementById('jivoChatFab');
+        const jivoBadge = document.getElementById('jivoChatBadge');
+        const jivoBubble = document.getElementById('jivoChatBubble');
+        const jivoBubbleClose = document.getElementById('jivoBubbleClose');
         const jivoClose = document.getElementById('jivoChatClose');
         const jivoMessages = document.getElementById('jivoChatMessages');
         const jivoPills = document.getElementById('jivoChatPills');
@@ -1742,12 +1751,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const jivoInput = document.getElementById('jivoChatInput');
         const jivoSend = document.getElementById('jivoChatSend');
 
+        const jivoWelcomeTime = document.getElementById('jivoWelcomeTime');
+        if (jivoWelcomeTime) {
+            const now = new Date();
+            jivoWelcomeTime.textContent = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        }
+
         let userQuestion = '';
         let awaitingPhone = false;
         let audioCtx = null;
+        let userDismissed = false;
 
-        // Разблокировка аудиоконтекста при первом взаимодействии пользователя со страницей
-        function unlockAudio() {
+        function unlockAudioOnGesture() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 if (AudioContextClass) {
@@ -1759,18 +1774,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        ['click', 'touchstart', 'keydown'].forEach(evt => {
-            document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+        ['click', 'touchend', 'pointerdown', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, unlockAudioOnGesture, { passive: true });
         });
 
-        // Мягкий двойной звук уведомления (без внешних mp3-файлов)
         function playChatSound() {
+            if (!audioCtx || audioCtx.state !== 'running') return;
             try {
-                unlockAudio();
-                if (!audioCtx || audioCtx.state !== 'running') return;
-
                 const now = audioCtx.currentTime;
-                const notes = [880, 1174.66]; // Ля5 -> Ре6 (мягкий чистый тон)
+                const notes = [880, 1174.66]; // Ля5 -> Ре6
 
                 notes.forEach((freq, idx) => {
                     const osc = audioCtx.createOscillator();
@@ -1780,28 +1792,39 @@ document.addEventListener('DOMContentLoaded', () => {
                     osc.frequency.setValueAtTime(freq, now + idx * 0.11);
 
                     gain.gain.setValueAtTime(0.001, now + idx * 0.11);
-                    gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.11 + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.28);
+                    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.3);
 
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
 
                     osc.start(now + idx * 0.11);
-                    osc.stop(now + idx * 0.11 + 0.3);
+                    osc.stop(now + idx * 0.11 + 0.32);
                 });
             } catch (e) {}
         }
 
+        function collapseBubbleToFab() {
+            userDismissed = true;
+            jivoBubble?.classList.remove('is-visible');
+            jivoFab?.classList.add('is-visible');
+        }
+
         function openJivoChat(withSound = false) {
+            unlockAudioOnGesture();
+            jivoBubble?.classList.remove('is-visible');
+            jivoFab?.classList.remove('is-visible');
+            jivoBadge?.classList.add('is-hidden');
             jivoChat.classList.add('is-open');
             document.getElementById('jivoChatBox')?.setAttribute('aria-hidden', 'false');
             if (withSound) playChatSound();
         }
 
         function closeJivoChat() {
+            userDismissed = true;
             jivoChat.classList.remove('is-open');
             document.getElementById('jivoChatBox')?.setAttribute('aria-hidden', 'true');
-            sessionStorage.setItem('kat_jivo_closed', '1');
+            jivoFab?.classList.add('is-visible');
         }
 
         function appendMsg(text, type) {
@@ -1813,9 +1836,16 @@ document.addEventListener('DOMContentLoaded', () => {
             if (type === 'bot') playChatSound();
         }
 
-        // Автоматически раскрываем окно с подсказками и звуком через 30 секунд после входа на сайт
+        // Через 30 секунд после загрузки страницы показываем приветствие (карточку на мобильных / чат на ПК)
         const autoOpenTimer = setTimeout(() => {
-            if (!jivoChat.classList.contains('is-open') && !sessionStorage.getItem('kat_jivo_closed')) {
+            if (userDismissed || jivoChat.classList.contains('is-open')) return;
+
+            const isMobileView = window.matchMedia('(max-width: 768px)').matches;
+            if (isMobileView) {
+                jivoFab?.classList.remove('is-visible');
+                jivoBubble?.classList.add('is-visible');
+                playChatSound();
+            } else {
                 openJivoChat(true);
             }
         }, 30000);
@@ -1824,6 +1854,23 @@ document.addEventListener('DOMContentLoaded', () => {
             clearTimeout(autoOpenTimer);
             openJivoChat(true);
             jivoInput?.focus();
+        });
+
+        jivoFab?.addEventListener('click', () => {
+            clearTimeout(autoOpenTimer);
+            openJivoChat(true);
+        });
+
+        jivoBubble?.addEventListener('click', (e) => {
+            if (e.target.closest('#jivoBubbleClose')) return;
+            clearTimeout(autoOpenTimer);
+            openJivoChat(true);
+        });
+
+        jivoBubbleClose?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearTimeout(autoOpenTimer);
+            collapseBubbleToFab();
         });
 
         jivoClose?.addEventListener('click', closeJivoChat);
