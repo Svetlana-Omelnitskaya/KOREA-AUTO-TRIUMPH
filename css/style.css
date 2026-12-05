@@ -2976,15 +2976,14 @@ select {
         top: 12px;
         width: calc(100% - 32px);
         max-width: 100%;
-        margin: 12px auto;
+        margin: 12px auto 12px;
         border-radius: var(--radius-md);
-        padding: 6px 16px;
+        padding: 4px 16px;
         box-shadow: 0 4px 20px rgba(12, 33, 87, 0.06);
-        transition: box-shadow 0.5s ease-in-out,
-                    width 0.5s ease-in-out,
-                    margin 0.5s ease-in-out,
-                    top 0.5s ease-in-out,
-                    padding 0.5s ease-in-out;
+        transition: box-shadow 0.6s ease-in-out,
+                    margin-bottom 0.6s ease-in-out,
+                    top 0.6s ease-in-out,
+                    padding 0.6s ease-in-out;
     }
 
     .header__container {
@@ -2992,19 +2991,18 @@ select {
         justify-content: space-between;
         align-items: center;
         min-height: 70px;
-        transition: min-height 0.5s ease-in-out;
+        transition: min-height 0.6s ease-in-out;
     }
 
     .header.is-scrolled {
-        top: 10px;
-        width: calc(100% - 48px);
-        padding: 4px 16px;
-        box-shadow: 0 12px 30px rgba(6, 17, 46, 0.24);
-        max-width: 100%;
+        top: 8px;
+        margin-bottom: 30px;
+        padding: 2px 16px;
+        box-shadow: 0 14px 36px rgba(6, 17, 46, 0.26);
     }
 
     .header.is-scrolled .header__container {
-        min-height: 60px;
+        min-height: 52px;
     }
 
     .nav {
@@ -3053,40 +3051,52 @@ select {
         height: 34px;
     }
 
-    .logo, .header__actions {
-        transition: transform 0.5s ease-in-out;
-    }
-
     .logo {
         transform-origin: left center;
+        transition: transform 0.6s ease-in-out;
     }
 
     .header__actions {
         transform-origin: right center;
         gap: 16px;
+        transition: transform 0.6s ease-in-out;
     }
 
     .header__actions .btn {
         padding: 13px 22px;
         font-size: 14.5px;
+        transition: background-color 0.25s ease-in-out,
+                    box-shadow 0.25s ease-in-out;
     }
 
     .header.is-scrolled .logo {
-        transform: scale(0.96);
+        transform: scale(0.95);
     }
 
     .header.is-scrolled .header__actions {
-        transform: scale(0.96);
+        transform: scale(0.86);
     }
 
     .logo__img {
         height: 60px;
         margin-top: 0;
         margin-bottom: -13px;
+        transition: height 0.6s ease-in-out, margin-bottom 0.6s ease-in-out;
     }
 
     .logo__text {
         font-size: 22px;
+        transition: font-size 0.6s ease-in-out, margin-bottom 0.6s ease-in-out;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 49px;
+        margin-bottom: -10px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 19.5px;
+        margin-bottom: 3px;
     }
 
     .logo--footer {
@@ -3451,16 +3461,16 @@ select {
         transform: scale(1.0);
         transform-origin: center center;
     }
-
+    
     .cta-banner__content {
         padding: 28px 28px;
         gap: 16px;
     }
-
+    
     .cta-banner__title {
         font-size: 29px;
     }
-
+    
     .footer__top {
         flex-direction: column;
         gap: 36px;
@@ -3471,7 +3481,7 @@ select {
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
     }
-
+    
     .footer__middle {
         grid-template-columns: repeat(2, 1fr);
         gap: 28px 24px;
@@ -3529,12 +3539,18 @@ select {
         padding: 6px 14px;
     }
 
-    .header.is-scrolled {
-        width: calc(100% - 32px);
-    }
-
     .header__container {
         min-height: 66px;
+    }
+
+    .header.is-scrolled {
+        top: 8px;
+        margin-bottom: 28px;
+        padding: 3px 14px;
+    }
+
+    .header.is-scrolled .header__container {
+        min-height: 52px;
     }
 
     .logo__img {
@@ -3544,6 +3560,16 @@ select {
 
     .logo__text {
         font-size: 24px;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 50px;
+        margin-bottom: -10px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 20px;
+        margin-bottom: 3px;
     }
 
     .header__actions .btn {
@@ -3788,7 +3814,6 @@ select {
         border-radius: 4px;
         background-color: #c22834;
     }
-
 }
 
 @media (max-width: 768px) {
@@ -3951,6 +3976,16 @@ select {
         font-size: 21px;
     }
 
+    .header.is-scrolled .logo__img {
+        height: 48px;
+        margin-bottom: -9px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 18.5px;
+        margin-bottom: 3px;
+    }
+
     .hero {
         background-size: 178% auto;
         background-position: 56% 58%;
@@ -4037,6 +4072,7 @@ select {
         border-radius: 11px;
     }
 }
+
 @media (max-width: 600px) {
     .hero-intro__title {
         font-size: clamp(28px, 5.2vw, 30px);
@@ -4052,6 +4088,16 @@ select {
 
     .logo__text {
         font-size: 18px;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 45px;
+        margin-bottom: -8px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 16.5px;
+        margin-bottom: 2px;
     }
 
     .hero-intro__title {
@@ -4160,6 +4206,16 @@ select {
     .logo__text {
         font-size: 18px;
         gap: 4px;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 44px;
+        margin-bottom: -8px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 16.5px;
+        margin-bottom: 2px;
     }
 
     .logo--footer {
@@ -4382,6 +4438,16 @@ select {
         min-height: 52px;
     }
 
+    .header.is-scrolled {
+        top: 6px;
+        margin-bottom: 18px;
+        padding: 2px 12px;
+    }
+
+    .header.is-scrolled .header__container {
+        min-height: 42px;
+    }
+
     .logo__img {
         height: 47px;
         margin-bottom: -10px;
@@ -4390,6 +4456,16 @@ select {
     .logo__text {
         font-size: 17px;
         margin-bottom: 4px;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 40px;
+        margin-bottom: -8px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 15.5px;
+        margin-bottom: 2px;
     }
 
     .burger {
@@ -4453,6 +4529,16 @@ select {
 
     .logo__text {
         font-size: 16px;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 38px;
+        margin-bottom: -7px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 14.5px;
+        margin-bottom: 2px;
     }
 
     .logo--footer {
@@ -4628,6 +4714,16 @@ select {
 
     .logo__text {
         font-size: 14px;
+    }
+
+    .header.is-scrolled .logo__img {
+        height: 34px;
+        margin-bottom: -6px;
+    }
+
+    .header.is-scrolled .logo__text {
+        font-size: 12.5px;
+        margin-bottom: 2px;
     }
     
     .trust__grid > div {
@@ -5378,6 +5474,60 @@ select {
 .video-modal__close:hover {
     background-color: #c22834;
     transform: scale(1.06);
+}
+
+/* ==========================================================================
+   КОМБИНИРОВАННОЕ ДИАГОНАЛЬНОЕ ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ (X + Y + SCALE)
+   ========================================================================== */
+.reveal-on-scroll {
+    opacity: 0;
+    /* При скролле вниз: одновременный плавный выход слева направо И снизу вверх + лёгкий объём */
+    transform: translate3d(-24px, 26px, 0) scale(0.975);
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+/* Элементы подвала: плавный выход слева направо И сверху вниз одновременно */
+.reveal-on-scroll.reveal--top-down {
+    transform: translate3d(-18px, -24px, 0) scale(0.98);
+}
+
+/* При возврате скроллом обратно снизу вверх: мягкий диагональный выход сверху вниз / слева направо */
+.reveal-on-scroll.is-from-bottom:not(.is-revealed) {
+    transform: translate3d(-18px, -24px, 0) scale(0.98);
+}
+
+/* На мобильных (<= 768px): аккуратный диагональный ход без риска выйти за край узкого экрана */
+@media (max-width: 768px) {
+    .reveal-on-scroll {
+        transform: translate3d(-14px, 22px, 0) scale(0.98);
+        transition-duration: 0.88s;
+    }
+
+    .reveal-on-scroll.reveal--vertical {
+        transform: translate3d(-10px, 24px, 0) scale(0.98);
+    }
+
+    .reveal-on-scroll.reveal--top-down,
+    .reveal-on-scroll.is-from-bottom:not(.is-revealed) {
+        transform: translate3d(-12px, -20px, 0) scale(0.98);
+    }
+}
+
+.reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Уважение системных настроек доступности */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
 }
 
 

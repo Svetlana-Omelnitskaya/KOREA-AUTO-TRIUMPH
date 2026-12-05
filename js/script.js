@@ -1186,44 +1186,92 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 8. Эффект "парящей" шапки при скролле//
+    // 8. Эффект "парящей" шапки при скролле //
     const header = document.querySelector('.header');
     if (header) {
         let isScrolled = false;
-        window.addEventListener('scroll', () => {
-            if (!isScrolled && window.scrollY > 50) {
+        let scrollTicking = false;
+
+        const updateHeaderScroll = () => {
+            const y = window.scrollY;
+            if (!isScrolled && y > 70) {
                 isScrolled = true;
                 header.classList.add('is-scrolled');
-            }
-            else if (isScrolled && window.scrollY < 10) {
+            } else if (isScrolled && y < 20) {
                 isScrolled = false;
                 header.classList.remove('is-scrolled');
             }
+            scrollTicking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(updateHeaderScroll);
+                scrollTicking = true;
+            }
+        }, { passive: true });
+    }
+
+    // 9. Анимация счётчиков над Hero (срабатывает каждый раз при появлении на экране — и вниз, и вверх) //
+    const statNumbers = document.querySelectorAll('.stat-pill__num');
+    const statsContainer = document.querySelector('.hero-intro__stats');
+
+    function resetStatCounters() {
+        statNumbers.forEach(el => {
+            if (el._rafId) cancelAnimationFrame(el._rafId);
+            const suffix = el.getAttribute('data-suffix') || '';
+            el.textContent = '0' + suffix;
         });
     }
 
-    // 9. Анимация счётчиков над Hero //
-    const statNumbers = document.querySelectorAll('.stat-pill__num');
-    statNumbers.forEach(el => {
-        const target = parseInt(el.getAttribute('data-target'), 10);
-        const suffix = el.getAttribute('data-suffix') || '';
-        const duration = 1400;
-        const startTime = performance.now();
+    function runStatCounters() {
+        statNumbers.forEach(el => {
+            if (el._rafId) cancelAnimationFrame(el._rafId);
 
-        function updateCounter(now) {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const easeOut = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(easeOut * target);
-            el.textContent = current + suffix;
+            const target = parseInt(el.getAttribute('data-target'), 10);
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 1400;
+            const startTime = performance.now();
 
-            if (progress < 1) {
-                requestAnimationFrame(updateCounter);
+            function updateCounter(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(easeOut * target);
+                el.textContent = current + suffix;
+
+                if (progress < 1) {
+                    el._rafId = requestAnimationFrame(updateCounter);
+                } else {
+                    el._rafId = null;
+                }
             }
-        }
 
-        requestAnimationFrame(updateCounter);
-    });
+            el._rafId = requestAnimationFrame(updateCounter);
+        });
+    }
+
+    if (statNumbers.length > 0 && statsContainer) {
+        if ('IntersectionObserver' in window) {
+            let statsVisible = false;
+
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsVisible) {
+                        statsVisible = true;
+                        runStatCounters();
+                    } else if (!entry.isIntersecting && statsVisible) {
+                        statsVisible = false;
+                        resetStatCounters();
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            statsObserver.observe(statsContainer);
+        } else {
+            runStatCounters();
+        }
+    }
 
     // 10. Мобильный свайп-слайдер карточек в секции "О нашей компании" //
     const aboutCardsContainer = document.querySelector('.about-banner__cards');
@@ -1956,6 +2004,108 @@ document.addEventListener('DOMContentLoaded', () => {
 
     videoModalClose?.addEventListener('click', closeVideoModal);
     videoModalOverlay?.addEventListener('click', closeVideoModal);
+
+    // 18. Плавное двустороннее появление элементов при скролле (вниз и вверх + подвал сверху вниз)
+    const revealGroups = [
+        // Вертикальные / секционные блоки
+        { selector: '.benefits .about-banner__info', mobileVertical: true },
+        { selector: '.calc-section .section-header', mobileVertical: true },
+        { selector: '.calc-section .calc-card__inputs', mobileVertical: true },
+        { selector: '.calc-section .calc-card__result', mobileVertical: true },
+        { selector: '.cars .section-header', mobileVertical: true },
+        { selector: '.process-section .section-header', mobileVertical: true },
+        { selector: '.gallery .section-header', mobileVertical: true },
+        { selector: '.reviews-section .section-header', mobileVertical: true },
+        { selector: '.cta-banner', mobileVertical: true },
+
+        // Элементы подвала — всегда сверху вниз на всех экранах
+        { selector: '.footer__top > div', topDown: true },
+        { selector: '.footer__middle > *', topDown: true },
+        { selector: '.footer__bottom', topDown: true },
+
+        // Горизонтальные ряды карточек (слева направо волной при движении вниз)
+        { selector: '.benefits .about-glass-card', mobileVertical: false },
+        { selector: '.cars .car-card', mobileVertical: false },
+        { selector: '.process-section .process-card', mobileVertical: false },
+        { selector: '.gallery .video-card', mobileVertical: false },
+        { selector: '.reviews-section .review-card', mobileVertical: false }
+    ];
+
+    const revealElements = [];
+
+    revealGroups.forEach(group => {
+        const items = document.querySelectorAll(group.selector);
+        items.forEach((el, index) => {
+            el.classList.add('reveal-on-scroll');
+            if (group.topDown) {
+                el.classList.add('reveal--top-down');
+            } else if (group.mobileVertical) {
+                el.classList.add('reveal--vertical');
+            }
+
+            const staggerDelay = (index % 4) * 100;
+            el.style.setProperty('--reveal-delay', `${staggerDelay}ms`);
+
+            // Элементы первого экрана, видимые сразу при загрузке, открываем мгновенно
+            const rect = el.getBoundingClientRect();
+            const isInitiallyVisible = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+            if (isInitiallyVisible) {
+                el.classList.add('is-revealed');
+            }
+
+            revealElements.push(el);
+        });
+    });
+
+    if (revealElements.length > 0) {
+        let lastScrollY = window.scrollY;
+        let scrollDirection = 'down';
+
+        window.addEventListener('scroll', () => {
+            const currentY = window.scrollY;
+            if (Math.abs(currentY - lastScrollY) > 4) {
+                scrollDirection = currentY < lastScrollY ? 'up' : 'down';
+                lastScrollY = currentY;
+            }
+        }, { passive: true });
+
+        const updateRevealStates = () => {
+            const vh = window.innerHeight;
+
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const inView = rect.top < vh * 0.92 && rect.bottom > vh * 0.08;
+
+                if (inView) {
+                    el.classList.add('is-revealed');
+                } else {
+                    // Когда элемент уходит за пределы экрана — готовим его к следующему появлению
+                    el.classList.remove('is-revealed');
+                    if (rect.bottom <= 0) {
+                        // Элемент ушёл выше экрана: при возврате вверх он появится снизу вверх
+                        el.classList.add('is-from-bottom');
+                    } else if (rect.top >= vh) {
+                        // Элемент ниже экрана: при прокрутке вниз он появится по своему основному направлению
+                        el.classList.remove('is-from-bottom');
+                    }
+                }
+            });
+        };
+
+        let revealTicking = false;
+        window.addEventListener('scroll', () => {
+            if (!revealTicking) {
+                window.requestAnimationFrame(() => {
+                    updateRevealStates();
+                    revealTicking = false;
+                });
+                revealTicking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', updateRevealStates, { passive: true });
+        updateRevealStates();
+    }
 
 
 });
