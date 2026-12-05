@@ -373,11 +373,11 @@ select {
 }
 
 .hero-intro__title {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 43px;
     font-weight: 600;
     line-height: 1.28;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     color: #374151;
     margin: 0;
@@ -419,7 +419,7 @@ select {
 }
 
 .stat-pill__num {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 32px;
     font-weight: 600;
     line-height: 1;
@@ -666,19 +666,19 @@ select {
 }
 
 .section-title {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 32px;
     font-weight: 600;
     color: var(--color-navy);
     line-height: 1.15;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
 }
 
 .section-header__desc {
     max-width: 460px;
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: #4b5563;
     padding-top: 0;
 }
 
@@ -1163,12 +1163,12 @@ select {
 }
 
 .calc-result-title {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 22px;
     font-weight: 600;
     color: #193263;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
 }
 
 .calc-out-curr {
@@ -1257,7 +1257,7 @@ select {
 }
 
 .calc-total-box__sum {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 28px;
     font-weight: 600;
     color: var(--color-white);
@@ -1440,7 +1440,7 @@ select {
 .cars__note {
     margin-top: 10px;
     font-size: 12px;
-    color: var(--color-text-muted);
+    color: #4b5563;
 }
 
 .cars__dots {
@@ -1976,12 +1976,12 @@ select {
 }
 
 .cta-banner__title {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 34px;
     font-weight: 600;
     color: var(--color-white);
     line-height: 1.15;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     margin: 0;
 }
@@ -2343,11 +2343,11 @@ select {
 }
 
 .modal__title {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Golos Text', sans-serif;
     font-size: 30px;
     font-weight: 600;
     color: var(--color-navy);
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
@@ -2705,7 +2705,7 @@ select {
     }
 
     .stat-pill {
-        min-width: 132px;
+        min-width: 135px;
         padding: 13px 12px;
         gap: 9px;
     }
@@ -2717,6 +2717,7 @@ select {
 
     .stat-pill__label {
         font-size: 14px;
+        max-width: 90px;
     }
 
     .hero__content {
@@ -2897,8 +2898,8 @@ select {
     }
 
     .stat-pill {
-        min-width: auto;
-        padding: 11px 13px;
+        min-width: 150px;
+        padding: 13px 13px;
         gap: 9px;
         border-radius: 14px;
     }
@@ -2909,8 +2910,8 @@ select {
     }
 
     .stat-pill__label {
-        font-size: 13.5px;
-        max-width: 76px;
+        font-size: 13px;
+        max-width: 85px;
     }
 
     .hero {
