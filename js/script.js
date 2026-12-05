@@ -838,23 +838,19 @@ document.addEventListener('DOMContentLoaded', () => {
     attachSmartPhoneMask(leadForm?.querySelector('input[type="tel"], input[name="phone"]'));
     attachSmartPhoneMask(ctaForm?.querySelector('input[type="tel"], input[name="phone"]'));
 
-    const TG_BOT_TOKEN = '9289603602:AAFGz8MftXA_CSIcclfLOGETf3yw6AKj3N0';
-    const TG_GROUP_ID = '-1004469448052';
+    const TG_PROXY_URL = 'https://kat-tg-proxy.omelnitskayas.workers.dev';
 
     async function sendToTelegram(message) {
-        const tgUrl = ['https://', 'api.', 'telegram.', 'org/bot', TG_BOT_TOKEN, '/sendMessage'].join('');
-        const response = await fetch(tgUrl, {
+        const response = await fetch(TG_PROXY_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                chat_id: TG_GROUP_ID.trim(),
-                text: message,
-                parse_mode: 'HTML'
+                message: message
             })
         });
         const result = await response.json();
         if (!response.ok || !result.ok) {
-            throw new Error('Ошибка сервера Telegram');
+            throw new Error('Ошибка отправки заявки');
         }
     }
 
