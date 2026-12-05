@@ -271,7 +271,7 @@ select {
 .nav__list {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: clamp(2px, 0.67vw, 10px);
 }
 
 .nav__link {
@@ -279,9 +279,10 @@ select {
     font-weight: 500;
     color: var(--color-text);
     position: relative;
-    padding: 9px 18px;
+    padding: 9px clamp(10px, 1.25vw, 18px);
     border-radius: 12px;
     border: 1px solid transparent;
+    white-space: nowrap;
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -373,7 +374,7 @@ select {
 
 .hero-intro__title {
     font-family: 'Oswald', sans-serif;
-    font-size: 42px;
+    font-size: 43px;
     font-weight: 600;
     line-height: 1.28;
     letter-spacing: 0.02em;
@@ -389,6 +390,7 @@ select {
 .hero-intro__accent {
     color: #c22834;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .hero-intro__stats {
@@ -858,14 +860,29 @@ select {
 }
 
 .calc-card {
-    background-color: #f4f6f9;
-    border: 1px solid rgba(25, 50, 99, 0.08);
+    border: 1.5px solid transparent;
+    background: 
+        linear-gradient(#f4f6f9, #f4f6f9) padding-box,
+        linear-gradient(135deg, #60a5fa 0%, #bfdbfe 35%, #e2e8f0 50%, #fecaca 65%, #f87171 100%) border-box;
     border-radius: 22px;
     padding: 22px 24px;
     display: grid;
     grid-template-columns: 1.15fr 0.95fr;
     gap: 22px;
-    box-shadow: 0 12px 32px rgba(25, 50, 99, 0.06);
+    box-shadow: 
+        0 12px 32px rgba(25, 50, 99, 0.06),
+        0 0 18px rgba(226, 232, 240, 0.7),
+        -8px -4px 20px rgba(96, 165, 250, 0.12),
+        8px 4px 20px rgba(248, 113, 113, 0.12);
+    transition: box-shadow 0.3s ease;
+}
+
+.calc-card:hover {
+    box-shadow: 
+        0 14px 36px rgba(25, 50, 99, 0.09),
+        0 0 22px rgba(255, 255, 255, 0.85),
+        -10px -6px 24px rgba(96, 165, 250, 0.18),
+        10px 6px 24px rgba(248, 113, 113, 0.18);
 }
 
 .calc-card__inputs {
@@ -1433,6 +1450,11 @@ select {
 /* ==========================================================================
    GALLERY / VIDEO REVIEWS
    ========================================================================== */
+.gallery .section-header__desc {
+    margin-top: 10px;
+    max-width: 650px;
+}
+
 .gallery__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1898,7 +1920,7 @@ select {
     overflow: hidden;
     color: var(--color-white);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr minmax(420px, 1.15fr);
     align-items: stretch;
 }
 
@@ -1906,6 +1928,7 @@ select {
 .cta-banner__media {
     position: relative;
     height: 100%;
+    min-width: 0;
     overflow: hidden;
     border-radius: 0 24px 24px 0;
     background-color: #3d3b3a;
@@ -1943,6 +1966,7 @@ select {
     justify-content: space-between;
     padding: 32px 44px 32px 40px;
     height: 100%;
+    min-width: 0;
 }
 
 .cta-banner__head {
@@ -1984,6 +2008,8 @@ select {
 
 .cta-banner__inputs input {
     height: 48px;
+    min-width: 0;
+    width: 100%;
     padding: 0 18px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1992,6 +2018,7 @@ select {
     font-size: 14px;
     outline: none;
     transition: background-color 0.25s ease, border-color 0.25s ease;
+
 }
 
 .cta-banner__inputs input::placeholder {
@@ -2503,10 +2530,6 @@ select {
    RESPONSIVE MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1560px) {
-    .nav__list {
-        gap: 24px;
-    }
-
     .nav__link {
         font-size: 14.5px;
     }
@@ -2525,16 +2548,12 @@ select {
     }
 
     .hero-intro__title {
-        font-size: 40px;
+        font-size: clamp(38px, 2.63vw, 43px);
     }
 
 }
 
 @media (max-width: 1485px) {
-    .hero-intro__title {
-        font-size: 36px;
-    }
-
     .stat-pill {
         min-width: 155px;
         padding: 16px 18px;
@@ -2576,7 +2595,7 @@ select {
     }
 
     .hero-intro__title {
-        font-size: 36.5px;
+        font-size: clamp(36px, 2.8vw, 40px);
     }
 
     .hero__car {
@@ -2619,10 +2638,6 @@ select {
         gap: 12px;
     }
 
-    .hero-intro__title {
-        font-size: 36px;
-    }
-
     .hero-intro__stats {
         gap: 8px;
     }
@@ -2658,32 +2673,19 @@ select {
         gap: 10px;
     }
 
-    .hero-intro__title {
-        font-size: 34px;
-    }
-
-    .hero-intro__stats {
-        gap: 8px;
-    }
-
     .stat-pill {
-        min-width: 118px;
-        padding: 12px 11px;
-        gap: 8px;
         border-radius: 14px;
-    }
-
-    .stat-pill__num {
-        font-size: 24px;
-        padding-right: 8px;
-    }
-
-    .stat-pill__label {
-        font-size: 11.5px;
     }
 
     .hero__content {
         min-height: 315px;
+    }
+
+    .hero {
+        padding-top: 52px;
+    }
+    .hero__subtitle {
+        margin-top: -20px;
     }
 
     .hero__car {
@@ -2694,10 +2696,6 @@ select {
 }
 
 @media (max-width: 1200px) {
-    .nav__list {
-        gap: 18px;
-    }
-
     .nav__link {
         font-size: 14px;
         white-space: nowrap;
@@ -2707,23 +2705,19 @@ select {
         display: none;
     }
 
-    .hero-intro__title {
-        font-size: 31px;
-    }
-
     .stat-pill {
-        min-width: 118px;
-        padding: 10px 12px;
-        gap: 8px;
+        min-width: 132px;
+        padding: 13px 12px;
+        gap: 9px;
     }
 
     .stat-pill__num {
-        font-size: 22px;
-        padding-right: 8px;
+        font-size: 28px;
+        padding-right: 9px;
     }
 
     .stat-pill__label {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .hero__content {
@@ -2770,6 +2764,31 @@ select {
 
     .cars__grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    .process-section .section-header,
+    .calc-section .section-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 12px;
+    }
+
+    .process-section .section-header,
+    .calc-section .section-header,
+    .gallery .section-header {
+        margin-bottom: 11px;
+    }
+
+    .process-section .section-header__desc,
+    .calc-section .section-header__desc,
+    .calc-section .section-subtitle {
+        max-width: 550px;
+    }
+
+    .gallery .section-header__desc {
+        max-width: 580px;
     }
 
     .review-card {
@@ -2843,11 +2862,12 @@ select {
     }
 
     .nav__list {
-        gap: 16px;
+        gap: clamp(2px, 0.5vw, 6px);
     }
 
     .nav__link {
-        font-size: 14.5px;
+        padding: 8px clamp(7px, 0.85vw, 10px);
+        font-size: 14px;
     }
 
     .header__actions .btn {
@@ -2870,7 +2890,7 @@ select {
     }
 
     .hero-intro__title {
-        font-size: clamp(24px, 2.5vw, 28.5px);
+        font-size: 35.5px;
     }
 
     .hero-intro__stats {
@@ -2885,17 +2905,21 @@ select {
     }
 
     .stat-pill__num {
-        font-size: 22px;
+        font-size: 28px;
         padding-right: 9px;
     }
 
     .stat-pill__label {
-        font-size: 11.5px;
+        font-size: 13.5px;
         max-width: 76px;
     }
 
     .hero {
         margin-top: 12px;
+        padding-top: 46px;
+    }
+    .hero__subtitle {
+        margin-top: -14px;
     }
 
     .hero__content {
@@ -3076,8 +3100,11 @@ select {
     }
 
     .hero {
-        padding-top: 30px;
+        padding-top: 50px;
         margin-bottom: 135px;
+    }
+    .hero__subtitle {
+        margin-top: -20px;
     }
 
     .hero__container {
@@ -3090,7 +3117,8 @@ select {
     }
 
     .hero-intro__title {
-        font-size: 38px;
+        font-size: clamp(36px, 4.1vw, 40px);
+        line-height: 1.22;
     }
 
     .hero-intro__container {
@@ -3415,11 +3443,6 @@ select {
         background-color: #c22834;
     }
 
-    .cta-banner {
-        grid-template-columns: 0.9fr 1.1fr;
-        padding: 0;
-    }
-
     .cta-banner__img {
         object-position: 68% 48%;
         transform: scale(1.0);
@@ -3452,19 +3475,25 @@ select {
     }
 }
 
-@media (max-width: 900px) {
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
+@media (max-width: 960px) {
+    .cta-banner__content {
+        padding: 26px 24px;
     }
 
+    .cta-banner__title {
+        font-size: 27px;
+    }
+
+    .cta-banner__img {
+        object-position: 88% 48%;
+        transform-origin: 88% 55%;
+    }
+}
+
+@media (max-width: 900px) {
     .section-header__desc {
         padding-top: 0;
         max-width: 100%;
-    }
-
-    .hero-intro__title {
-        font-size: 34px;
     }
 
     .hero__subtitle {
@@ -3477,21 +3506,10 @@ select {
         bottom: -15%;
         height: 153%;
     }
-}
-
-@media (max-width: 960px) {
-    .cta-banner {
-        grid-template-columns: 0.56fr 1fr;
-    }
-
-    .cta-banner__media {
-        border-radius: 0 22px 22px 0;
-    }
 
     .cta-banner__img {
-        object-position: 86% 50%;
-        transform: scale(1.36);
-        transform-origin: 88% 52%;
+        object-position: 94% 48%;
+        transform-origin: 94% 55%;
     }
 }
 
@@ -3517,12 +3535,12 @@ select {
     }
 
     .logo__img {
-        height: 58px;
+        height: 62px;
         margin-bottom: -12px;
     }
 
     .logo__text {
-        font-size: 21px;
+        font-size: 24px;
     }
 
     .header__actions .btn {
@@ -3540,13 +3558,13 @@ select {
         width: calc(100% - 32px);
         margin: 0 auto 18px;
         padding-top: 32px;
-        font-size: clamp(23px, 4.5vw, 36px);
+        font-size: clamp(30px, 4.6vw, 36px);
         line-height: 1.22;
     }
 
     .hero {
         order: 2;
-        padding-top: 30px;
+        padding-top: 24px;
         padding-bottom: 30px;
         margin-top: 0;
         margin-bottom: 16px;
@@ -3569,13 +3587,14 @@ select {
     }
 
     .hero__content {
-        min-height: 365px;
+        min-height: 389px;
     }
 
     .hero__subtitle {
         font-size: 17.5px;
         line-height: 1.5;
         max-width: 410px;
+        margin-top: 0;
     }
 
     .hero__buttons {
@@ -3797,6 +3816,12 @@ select {
         flex: 0 0 clamp(275px, 80vw, 340px);
     }
 
+    .cars .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
     .gallery__grid .video-card {
         flex: 0 0 clamp(260px, 74vw, 325px);
         height: auto;
@@ -3903,13 +3928,22 @@ select {
 }
 
 @media (max-width: 670px) {
+    .logo__img {
+        height: 58px;
+    }
+
+    .logo__text {
+        font-size: 21px;
+    }
+
     .hero {
         background-size: 178% auto;
         background-position: 56% 58%;
+        padding-top: 24px;
     }
 
     .hero__content {
-        min-height: 325px;
+        min-height: 376px;
     }
 
     .hero__subtitle {
@@ -3988,10 +4022,24 @@ select {
         border-radius: 11px;
     }
 }
+@media (max-width: 600px) {
+    .hero-intro__title {
+        font-size: clamp(28px, 5.2vw, 30px);
+        line-height: 1.2;
+    }
+}
+
 
 @media (max-width: 550px) {
+    .logo__img {
+        height: 53px;
+    }
+
+    .logo__text {
+        font-size: 18px;
+    }
+
     .hero-intro__title {
-        font-size: clamp(18.5px, 4.45vw, 26px);
         line-height: 1.22;
         margin-bottom: 14px;
     }
@@ -4005,7 +4053,7 @@ select {
     }
 
     .hero__content {
-        min-height: 295px;
+        min-height: 348px;
     }
 
     .hero__subtitle {
@@ -4062,9 +4110,18 @@ select {
         gap: 10px;
     }
 
-    .footer__nav-cols, .footer__middle {
+    .footer__middle {
         grid-template-columns: 1fr;
         gap: 24px;
+    }
+
+    .footer__nav-cols {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+    }
+
+    .footer__nav-cols > div:nth-child(3) {
+        grid-column: 1 / 2;
     }
     
     .footer__messengers {
@@ -4080,32 +4137,32 @@ select {
     }
 
     .logo__img {
-        height: 40px;
+        height: 52px;
         margin-top: 0;
-        margin-bottom: -8px;
+        margin-bottom: -10px;
     }
 
     .logo__text {
-        font-size: 16px;
+        font-size: 18px;
         gap: 4px;
     }
 
     .logo--footer {
         min-width: auto;
         width: 100%;
-        max-width: 280px;
+        max-width: 240px;
         padding: 10px 15px;
         gap: 0;
     }
 
     .logo--footer .logo__img {
-        height: 40px;
+        height: 47px;
         margin-top: 0;
         margin-bottom: -9px;
     }
 
     .logo--footer .logo__text {
-        font-size: 16px;
+        font-size: 21px;
     }
 
     .testimonial-card {
@@ -4121,10 +4178,11 @@ select {
     .hero {
         background-size: 215% auto;
         background-position: 56% 66%;
+        padding-top: 22px;
     }
 
     .hero__content {
-        min-height: 275px;
+        min-height: 333px;
     }
 
     .hero__buttons {
@@ -4153,10 +4211,6 @@ select {
         flex: 0 0 clamp(250px, 78vw, 295px);
         min-height: 275px;
         padding: 14px 14px 12px;
-    }
-
-    .cta-banner {
-        padding: 28px 24px;
     }
 
     .modal {
@@ -4193,6 +4247,74 @@ select {
         font-size: 14px;
     }
 
+    .calc-card,
+    .calc-card__inputs,
+    .calc-card__result,
+    .calc-row-2,
+    .calc-field {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .calc-card {
+        padding: 14px 12px;
+        border-radius: 16px;
+        gap: 14px;
+    }
+
+    /* Разрешаем перенос кнопок выбора (страна, возраст, двигатель) */
+    .calc-pills {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .calc-pill {
+        padding: 6px 10px;
+        font-size: 12.5px;
+    }
+
+    /* Позволяем длинной подписи льготной растаможки переноситься на 2 строку */
+    .calc-toggle {
+        align-items: flex-start;
+    }
+
+    .calc-toggle__text {
+        font-size: 12.5px;
+        line-height: 1.3;
+    }
+
+    /* Правая колонка результата */
+    .calc-card__result {
+        padding: 14px 12px;
+        border-radius: 14px;
+    }
+
+    .calc-result-head {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .calc-result-title {
+        font-size: 19px;
+    }
+
+    .calc-line {
+        padding: 10px 11px;
+        gap: 8px;
+    }
+
+    .calc-line__title {
+        font-size: 13px;
+    }
+
+    .calc-line__val {
+        font-size: 14.5px;
+    }
+
+    .calc-total-box__sum {
+        font-size: 24px;
+    }
+
     .cta-banner {
         height: auto;
         padding: 0;
@@ -4219,6 +4341,16 @@ select {
 }
 
 @media (max-width: 470px) {
+    .calc-cta-row {
+        width: 100%;
+    }
+
+    .calc-btn-cta {
+        width: 100%;
+        max-width: none;
+        justify-content: center;
+        text-align: center;
+    }
     .testimonial-card {
         min-height: 250px;
     }
@@ -4236,12 +4368,12 @@ select {
     }
 
     .logo__img {
-        height: 36px;
-        margin-bottom: -7px;
+        height: 47px;
+        margin-bottom: -10px;
     }
 
     .logo__text {
-        font-size: 15px;
+        font-size: 17px;
         margin-bottom: 4px;
     }
 
@@ -4252,20 +4384,20 @@ select {
 
     .hero-intro__title {
         padding-top: 16px;
-        font-size: clamp(16px, 4.45vw, 22px);
+        font-size: clamp(25px, 7.3vw, 28px);
         line-height: 1.2;
         margin-bottom: 10px;
     }
 
     .hero {
-        padding-top: 18px;
+        padding-top: 20px;
         padding-bottom: 18px;
         background-size: 225% auto;
         background-position: 56% 68%;
     }
 
     .hero__content {
-        min-height: 245px;
+        min-height: 300px;
     }
 
     .hero__subtitle {
@@ -4301,24 +4433,24 @@ select {
 
 @media (max-width: 379px) {
     .logo__img {
-        height: 32px;
+        height: 45px;
     }
 
     .logo__text {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .logo--footer {
-        max-width: 240px;
+        max-width: 210px;
         padding: 8px 10px;
     }
 
     .logo--footer .logo__img {
-        height: 32px;
+        height: 45px;
     }
 
     .logo--footer .logo__text {
-        font-size: 14px;
+        font-size: 20px;
     }
 }
 
@@ -4337,11 +4469,6 @@ select {
 }
 
 @media (max-width: 355px) {
-    .hero-intro__title {
-        font-size: clamp(13.5px, 4.35vw, 16px);
-        line-height: 1.2;
-    }
-
     .hero__container {
         padding: 0 8px 0;
     }
@@ -4396,18 +4523,7 @@ select {
     }
 }
 
-@media (max-width: 310px) {
-    .messenger-selector__grid {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-}
-
 @media (max-width: 320px) {
-    .hero-intro__title {
-        font-size: clamp(11px, 4.3vw, 14px);
-    }
-
     .hero {
         background-size: auto 118%;
         background-position: 64% center;
@@ -4458,6 +4574,10 @@ select {
         padding: 40px 16px 24px;
     }
 
+    .footer__nav-cols {
+        grid-template-columns: 1fr;
+    }
+
     .footer__contacts-col {
         width: 100%;
     }
@@ -4479,7 +4599,22 @@ select {
     }
 }
 
+@media (max-width: 310px) {
+    .messenger-selector__grid {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
 @media (max-width: 280px) {
+    .logo__img {
+        height: 40px;
+    }
+
+    .logo__text {
+        font-size: 14px;
+    }
+    
     .trust__grid > div {
         min-width: 0;
     }
@@ -5230,38 +5365,5 @@ select {
     transform: scale(1.06);
 }
 
-@media (max-width: 484px) {
-    .video-modal {
-        padding: 0;
-    }
-
-    .video-modal__content {
-        width: 100vw;
-        height: 100dvh;
-        max-width: 100vw;
-        max-height: 100dvh;
-        border: none;
-        border-radius: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .video-modal__content video {
-        width: 100%;
-        height: 100%;
-        max-height: 100dvh;
-        object-fit: contain;
-    }
-
-    .video-modal__close {
-        top: 16px;
-        right: 16px;
-        width: 42px;
-        height: 42px;
-        font-size: 28px;
-        background-color: rgba(15, 23, 42, 0.75);
-    }
-}
 
 
