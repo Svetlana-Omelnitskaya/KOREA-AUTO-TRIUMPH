@@ -2585,13 +2585,12 @@ select {
         font-size: 20px;
     }
 
-    .logo--footer .logo__img {
-        height: 60px;
-        margin-bottom: -14px;
+    .logo--footer {
+        min-width: 250px;
     }
 
-    .logo--footer .logo__text {
-        font-size: 20px;
+    .logo--footer .logo__img {
+        margin-bottom: -14px;
     }
 
     .hero-intro__title {
@@ -3090,8 +3089,12 @@ select {
         font-size: 22px;
     }
 
+    .logo--footer {
+        min-width: 240px;
+    }
+
     .logo--footer .logo__img {
-        height: 54px;
+        height: 56px;
         margin-bottom: -12px;
     }
 
@@ -3925,6 +3928,18 @@ select {
         margin: 18px auto 16px;
         padding: 48px 24px 28px;
     }
+
+    .logo--footer {
+        min-width: 230px;
+    }
+
+    .logo--footer .logo__img {
+        height: 52px;
+    }
+
+    .logo--footer .logo__text {
+        font-size: 19px;
+    }
 }
 
 @media (max-width: 670px) {
@@ -4150,19 +4165,19 @@ select {
     .logo--footer {
         min-width: auto;
         width: 100%;
-        max-width: 240px;
+        max-width: 225px;
         padding: 10px 15px;
         gap: 0;
     }
 
     .logo--footer .logo__img {
-        height: 47px;
+        height: 49px;
         margin-top: 0;
         margin-bottom: -9px;
     }
 
     .logo--footer .logo__text {
-        font-size: 21px;
+        font-size: 18.5px;
     }
 
     .testimonial-card {
@@ -4450,7 +4465,7 @@ select {
     }
 
     .logo--footer .logo__text {
-        font-size: 20px;
+        font-size: 17.5px;
     }
 }
 
