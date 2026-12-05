@@ -1212,7 +1212,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // 9. Анимация счётчиков над Hero (срабатывает каждый раз при появлении на экране — и вниз, и вверх) //
+    // 9. Анимация счётчиков над Hero (1 раз сверху вниз + 1 раз снизу вверх, далее фиксируются) //
     const statNumbers = document.querySelectorAll('.stat-pill__num');
     const statsContainer = document.querySelector('.hero-intro__stats');
 
@@ -1254,13 +1254,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (statNumbers.length > 0 && statsContainer) {
         if ('IntersectionObserver' in window) {
             let statsVisible = false;
+            let statsPlays = 0; // Максимум 2 запуска: 1 вниз + 1 вверх
 
-            const statsObserver = new IntersectionObserver((entries) => {
+            const statsObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting && !statsVisible) {
                         statsVisible = true;
+                        statsPlays += 1;
                         runStatCounters();
-                    } else if (!entry.isIntersecting && statsVisible) {
+
+                        // После 2-го показа (вниз и обратно вверх) отключаем повторный сброс навсегда
+                        if (statsPlays >= 2) {
+                            observer.unobserve(statsContainer);
+                        }
+                    } else if (!entry.isIntersecting && statsVisible && statsPlays < 2) {
                         statsVisible = false;
                         resetStatCounters();
                     }
@@ -2005,7 +2012,7 @@ document.addEventListener('DOMContentLoaded', () => {
     videoModalClose?.addEventListener('click', closeVideoModal);
     videoModalOverlay?.addEventListener('click', closeVideoModal);
 
-    // 18. Плавное двустороннее появление элементов при скролле (вниз и вверх + подвал сверху вниз)
+ // 18. Плавное появление элементов при скролле (строго 1 раз сверху вниз + 1 раз снизу вверх)
     const revealGroups = [
         // Вертикальные / секционные блоки
         { selector: '.benefits .about-banner__info', mobileVertical: true },
@@ -2046,11 +2053,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const staggerDelay = (index % 4) * 100;
             el.style.setProperty('--reveal-delay', `${staggerDelay}ms`);
 
-            // Элементы первого экрана, видимые сразу при загрузке, открываем мгновенно
+            // Флаги однократного показа: 1 раз при движении вниз и 1 раз при движении вверх
+            el.dataset.shownDown = '0';
+            el.dataset.shownUp = '0';
+
             const rect = el.getBoundingClientRect();
             const isInitiallyVisible = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
             if (isInitiallyVisible) {
                 el.classList.add('is-revealed');
+                el.dataset.shownDown = '1';
             }
 
             revealElements.push(el);
@@ -2058,34 +2069,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (revealElements.length > 0) {
-        let lastScrollY = window.scrollY;
-        let scrollDirection = 'down';
-
-        window.addEventListener('scroll', () => {
-            const currentY = window.scrollY;
-            if (Math.abs(currentY - lastScrollY) > 4) {
-                scrollDirection = currentY < lastScrollY ? 'up' : 'down';
-                lastScrollY = currentY;
-            }
-        }, { passive: true });
-
         const updateRevealStates = () => {
             const vh = window.innerHeight;
 
             revealElements.forEach(el => {
+                // Если элемент уже отыграл оба прохода (вниз и вверх), больше никогда его не скрываем
+                if (el.dataset.shownDown === '1' && el.dataset.shownUp === '1') {
+                    el.classList.add('is-revealed');
+                    return;
+                }
+
                 const rect = el.getBoundingClientRect();
                 const inView = rect.top < vh * 0.92 && rect.bottom > vh * 0.08;
 
                 if (inView) {
                     el.classList.add('is-revealed');
-                } else {
-                    // Когда элемент уходит за пределы экрана — готовим его к следующему появлению
-                    el.classList.remove('is-revealed');
-                    if (rect.bottom <= 0) {
-                        // Элемент ушёл выше экрана: при возврате вверх он появится снизу вверх
+                    if (el.classList.contains('is-from-bottom')) {
+                        el.dataset.shownUp = '1';
+                    } else {
+                        el.dataset.shownDown = '1';
+                    }
+                } else if (rect.bottom <= 0) {
+                    // Элемент ушёл выше экрана: готовим однократное обратное появление снизу вверх, если его ещё не было
+                    if (el.dataset.shownUp === '0') {
+                        el.classList.remove('is-revealed');
                         el.classList.add('is-from-bottom');
-                    } else if (rect.top >= vh) {
-                        // Элемент ниже экрана: при прокрутке вниз он появится по своему основному направлению
+                    }
+                } else if (rect.top >= vh) {
+                    // Элемент ниже экрана: готовим однократное появление сверху вниз, если его ещё не было
+                    if (el.dataset.shownDown === '0') {
+                        el.classList.remove('is-revealed');
                         el.classList.remove('is-from-bottom');
                     }
                 }
