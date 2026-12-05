@@ -603,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (carsGrid) {
         carsGrid.innerHTML = popularCars.map(car => `
             <article class="car-card open-modal-btn" data-car="${car.title} (${car.year})">
-                <div class="car-card__img-wrap" style="background-image: url('${car.img}');"></div>
+                <div class="car-card__img-wrap" data-bg="${car.img}"></div>
                 <div class="car-card__body">
                     <div class="car-card__top-row">
                         <h3 class="car-card__title">${car.title}</h3>
@@ -1376,69 +1376,69 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'BMW X3 xDrive 20i',
             video: 'video/review-1.mp4',
-            poster: 'img/video-1.png'
+            poster: 'img/video-1.webp'
         },
         {
             title: 'Honda CRV',
             video: 'video/review-2.mp4',
-            poster: 'img/video-2.png'
+            poster: 'img/video-2.webp'
         },
         {
             title: 'Kia Carnival',
             video: 'video/review-3.mp4',
-            poster: 'img/video-3.png'
+            poster: 'img/video-3.webp'
         },
         {
             title: 'BMW 740d xDrive',
             video: 'video/review-4.mp4',
-            poster: 'img/video-4.png'
+            poster: 'img/video-4.webp'
         },
         {
             title: 'BMW X1 xDrive 20i',
             video: 'video/review-5.mp4',
-            poster: 'img/video-5.png'
+            poster: 'img/video-5.webp'
         },
         {
             title: 'BMW 3 Series',
             video: 'video/review-6.mp4',
-            poster: 'img/video-6.png'
+            poster: 'img/video-6.webp'
         },
         {
             title: 'BMW X3',
             video: 'video/review-7.mp4',
-            poster: 'img/video-7.png'
+            poster: 'img/video-7.webp'
         },
         {
             title: 'BMW 5 Series',
             video: 'video/review-8.mp4',
-            poster: 'img/video-8.png'
+            poster: 'img/video-8.webp'
         },
         {
             title: 'Hyundai Palisade',
             video: 'video/review-9.mp4',
-            poster: 'img/video-9.png'
+            poster: 'img/video-9.webp'
         },
         {
             title: 'Audi Q5',
             video: 'video/review-10.mp4',
-            poster: 'img/video-10.png'
+            poster: 'img/video-10.webp'
         },
         {
             title: 'Audi A6',
             video: 'video/review-11.mp4',
-            poster: 'img/video-11.png'
+            poster: 'img/video-11.webp'
         },
         {
             title: 'BMW 4 Series',
             video: 'video/review-12.mp4',
-            poster: 'img/video-12.png'
+            poster: 'img/video-12.webp'
         }
 
     ];
 
     if (galleryGrid && videoReviews.length) {
         galleryGrid.innerHTML = videoReviews.map(item => `
-            <div class="video-card" data-video="${item.video}" style="background: url('${item.poster}') center/cover no-repeat;">
+            <div class="video-card" data-video="${item.video}" data-bg="${item.poster}" style="background-position: center; background-size: cover; background-repeat: no-repeat;">
                 <button type="button" class="play-btn" aria-label="Смотреть видеообзор"></button>
                 <span class="video-card__title">${item.title}</span>
             </div>
@@ -2026,9 +2026,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { selector: '.cta-banner', mobileVertical: true },
 
         // Элементы подвала — всегда сверху вниз на всех экранах
-        { selector: '.footer__top > div', topDown: true },
-        { selector: '.footer__middle > *', topDown: true },
-        { selector: '.footer__bottom', topDown: true },
+        { selector: '.footer', topDown: true },
 
         // Горизонтальные ряды карточек (слева направо волной при движении вниз)
         { selector: '.benefits .about-glass-card', mobileVertical: false },
@@ -2118,6 +2116,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.addEventListener('resize', updateRevealStates, { passive: true });
         updateRevealStates();
+    }
+
+
+    // 19. Ленивая подгрузка фоновых изображений карточек авто и видеообзоров
+    const lazyBgElements = document.querySelectorAll('[data-bg]');
+    if ('IntersectionObserver' in window) {
+        const bgObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    el.style.backgroundImage = `url('${el.dataset.bg}')`;
+                    el.removeAttribute('data-bg');
+                    obs.unobserve(el);
+                }
+            });
+        }, { rootMargin: '250px 0px' });
+        lazyBgElements.forEach(el => bgObserver.observe(el));
+    } else {
+        lazyBgElements.forEach(el => {
+            el.style.backgroundImage = `url('${el.dataset.bg}')`;
+        });
     }
 
 

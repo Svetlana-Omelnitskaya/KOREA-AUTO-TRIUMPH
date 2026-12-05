@@ -710,7 +710,7 @@ select {
     background-image: 
         linear-gradient(115deg, rgba(22, 24, 31, 0.52) 0%, rgba(28, 27, 29, 0.22) 48%, rgba(36, 33, 31, 0.14) 100%),
         linear-gradient(0deg, rgba(16, 18, 24, 0.42) 0%, rgba(20, 21, 25, 0.10) 50%, rgba(24, 24, 28, 0.08) 100%),
-        url('../img/about-mercedes.png');
+        url('../img/about-mercedes.webp');
     background-size: 100% auto;
     background-repeat: no-repeat;
     background-position: right 56%;
@@ -3600,7 +3600,7 @@ select {
         background-color: #2c313a;
         background-image: 
             linear-gradient(0deg, rgba(12, 16, 24, 0.36) 0%, rgba(12, 16, 24, 0.12) 18%, rgba(12, 16, 24, 0) 32%),
-            url('../img/hero-mobile-bmw.png');
+            url('../img/hero-mobile-bmw.webp');
         background-size: 155% auto;
         background-repeat: no-repeat;
         background-position: 52% 52%;
@@ -5483,23 +5483,23 @@ select {
     opacity: 0;
     /* При скролле вниз: одновременный плавный выход слева направо И снизу вверх + лёгкий объём */
     transform: translate3d(-24px, 26px, 0) scale(0.975);
-    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
     will-change: opacity, transform;
 }
 
-/* Элементы подвала: плавный выход слева направо И сверху вниз одновременно */
+/* Подвал целиком: плавное появление строго по вертикали без сдвига влево-вправо */
 .reveal-on-scroll.reveal--top-down {
-    transform: translate3d(-18px, -24px, 0) scale(0.98);
+    transform: translate3d(0, 24px, 0) scale(0.985);
 }
 
 /* При возврате скроллом обратно снизу вверх: мягкий диагональный выход сверху вниз / слева направо */
-.reveal-on-scroll.is-from-bottom:not(.is-revealed) {
+.reveal-on-scroll.is-from-bottom:not(.is-revealed):not(.reveal--top-down) {
     transform: translate3d(-18px, -24px, 0) scale(0.98);
 }
 
-/* На мобильных (<= 768px): аккуратный диагональный ход без риска выйти за край узкого экрана */
+/* На мобильных (<= 768px): аккуратный ход без риска выйти за край узкого экрана */
 @media (max-width: 768px) {
     .reveal-on-scroll {
         transform: translate3d(-14px, 22px, 0) scale(0.98);
@@ -5510,8 +5510,11 @@ select {
         transform: translate3d(-10px, 24px, 0) scale(0.98);
     }
 
-    .reveal-on-scroll.reveal--top-down,
-    .reveal-on-scroll.is-from-bottom:not(.is-revealed) {
+    .reveal-on-scroll.reveal--top-down {
+        transform: translate3d(0, 20px, 0) scale(0.985);
+    }
+
+    .reveal-on-scroll.is-from-bottom:not(.is-revealed):not(.reveal--top-down) {
         transform: translate3d(-12px, -20px, 0) scale(0.98);
     }
 }
