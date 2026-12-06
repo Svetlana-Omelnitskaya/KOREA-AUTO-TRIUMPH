@@ -1373,12 +1373,14 @@ select {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    min-width: 0;
 }
 
 .car-card__prices-inline {
     display: flex;
     align-items: center;
     gap: 9px;
+    min-width: 0;
 }
 
 .car-card__price-byn {
@@ -1387,6 +1389,7 @@ select {
     color: var(--color-white);
     line-height: 1.15;
     letter-spacing: 0.025em;
+    white-space: nowrap;
 }
 
 .car-card__price-usd {
@@ -1400,6 +1403,7 @@ select {
     color: var(--color-white);
     letter-spacing: 0.03em;
     line-height: 1;
+    white-space: nowrap;
 }
 
 .car-card__specs {
@@ -2687,6 +2691,28 @@ select {
         right: 7px;
         bottom: -20%;
         height: 165%;
+    }
+}
+
+@media (max-width: 1285px) and (min-width: 1201px) {
+    .cars__grid {
+        gap: 14px;
+    }
+
+    .car-card__body {
+        padding: 14px 12px 16px;
+    }
+
+    .car-card__prices-inline {
+        gap: 5px;
+    }
+
+    .car-card__price-usd {
+        padding: 4px 6px;
+    }
+
+    .car-card__origin {
+        font-size: 12.5px;
     }
 }
 
@@ -4643,6 +4669,22 @@ select {
         line-height: 1.2;
     }
 
+    .cars__grid .car-card {
+        flex: 0 0 calc(100vw - 32px);
+    }
+
+    .car-card__body {
+        padding: 14px 12px 16px;
+    }
+
+    .car-card__prices-inline {
+        gap: 5px;
+    }
+
+    .car-card__price-usd {
+        padding: 4px 6px;
+    }
+
     .footer__phone {
         font-size: 17px;
     }
@@ -4699,6 +4741,16 @@ select {
         padding: 0 10px;
         font-size: 12px;
         text-overflow: ellipsis;
+    }
+
+    .car-card__price-row {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .car-card__origin {
+        width: 100%;
+        text-align: left;
     }
 
     .footer {
@@ -5562,6 +5614,3 @@ select {
         transition: none !important;
     }
 }
-
-
-
