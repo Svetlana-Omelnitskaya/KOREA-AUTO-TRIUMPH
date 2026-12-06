@@ -603,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (carsGrid) {
         carsGrid.innerHTML = popularCars.map(car => `
             <article class="car-card open-modal-btn" data-car="${car.title} (${car.year})">
-                <div class="car-card__img-wrap" data-bg="${car.img}"></div>
+                <div class="car-card__img-wrap" style="background-image: url('${car.img}')"></div>
                 <div class="car-card__body">
                     <div class="car-card__top-row">
                         <h3 class="car-card__title">${car.title}</h3>
@@ -611,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="car-card__price-row">
                         <div class="car-card__prices-inline">
-                            <span class="car-card__price-byn">${car.priceByn}</span>
+                            <span class="car-card__price-byn" data-usd="${car.priceUsd.replace(/\D/g, '')}">${car.priceByn}</span>
                             <span class="car-card__price-usd">${car.priceUsd}</span>
                         </div>
                         <span class="car-card__origin">${car.origin}</span>
@@ -688,7 +688,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (carOffset < 0) carOffset = 0;
 
             carCards.forEach((card, idx) => {
-                card.style.display = (idx >= carOffset && idx < carOffset + visibleCount) ? '' : 'none';
+                const isVisible = idx >= carOffset && idx < carOffset + visibleCount;
+                card.style.display = isVisible ? '' : 'none';
+
+                if (isVisible) {
+                    card.classList.add('is-revealed');
+                    card.dataset.shownDown = '1';
+                    const bgEl = card.querySelector('[data-bg]');
+                    if (bgEl) {
+                        bgEl.style.backgroundImage = `url('${bgEl.dataset.bg}')`;
+                        bgEl.removeAttribute('data-bg');
+                    }
+                }
             });
 
             if (carsPrevBtn) carsPrevBtn.classList.toggle('is-disabled', carOffset === 0);
@@ -1434,7 +1445,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (galleryGrid && videoReviews.length) {
         galleryGrid.innerHTML = videoReviews.map(item => `
-            <div class="video-card" data-video="${item.video}" data-bg="${item.poster}" style="background-position: center; background-size: cover; background-repeat: no-repeat;">
+            <div class="video-card" data-video="${item.video}" style="background-image: url('${item.poster}'); background-position: center; background-size: cover; background-repeat: no-repeat;">
                 <button type="button" class="play-btn" aria-label="Смотреть видеообзор"></button>
                 <span class="video-card__title">${item.title}</span>
             </div>
@@ -1497,7 +1508,17 @@ document.addEventListener('DOMContentLoaded', () => {
             if (galleryOffset < 0) galleryOffset = 0;
 
             videoCards.forEach((card, idx) => {
-                card.style.display = (idx >= galleryOffset && idx < galleryOffset + visibleCount) ? '' : 'none';
+                const isVisible = idx >= galleryOffset && idx < galleryOffset + visibleCount;
+                card.style.display = isVisible ? '' : 'none';
+
+                if (isVisible) {
+                    card.classList.add('is-revealed');
+                    card.dataset.shownDown = '1';
+                    if (card.dataset.bg) {
+                        card.style.backgroundImage = `url('${card.dataset.bg}')`;
+                        card.removeAttribute('data-bg');
+                    }
+                }
             });
 
             if (galleryPrevBtn) galleryPrevBtn.classList.toggle('is-disabled', galleryOffset === 0);
@@ -1523,7 +1544,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateGallerySlider();
     }
 
-
     // 14. Таможенный калькулятор РБ (ставки ЕАЭС 2026 + Указ №140 + НБРБ API)
     const calcSection = document.getElementById('calculator');
     if (calcSection) {
@@ -1534,6 +1554,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let isCalculated = false;
 
+        function updatePopularCarsByn(usdRate) {
+            document.querySelectorAll('.car-card__price-byn[data-usd]').forEach(el => {
+                const usd = parseFloat(el.getAttribute('data-usd'));
+                if (!isNaN(usd) && usd > 0) {
+                    const byn = Math.round(usd * usdRate).toLocaleString('ru-RU');
+                    el.textContent = `${byn} Б`;
+                }
+            });
+        }
+
+        // Сразу пересчитываем по базовому курсу до ответа сервера НБРБ
+        updatePopularCarsByn(rates.USD);
+
         const nbrbBase = ['https://', 'api.', 'nbrb.', 'by/exrates/rates/'].join('');
         Promise.all([
             fetch(nbrbBase + '431').then(r => r.json()).catch(() => null),
@@ -1541,6 +1574,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ]).then(([usdData, eurData]) => {
             if (usdData?.Cur_OfficialRate) rates.USD = usdData.Cur_OfficialRate;
             if (eurData?.Cur_OfficialRate) rates.EUR = eurData.Cur_OfficialRate;
+
+            updatePopularCarsByn(rates.USD);
+
             if (isCalculated) {
                 calculateCustoms();
             } else {
