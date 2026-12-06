@@ -1823,7 +1823,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-        // 16. Онлайн-чат 24/7 (на мобильном: сначала карточка сообщения через 30 сек, при закрытии — иконка с «1»)
+    // 16. Онлайн-чат 24/7 (на мобильном: сначала карточка сообщения через 30 сек, при закрытии — иконка с «1»)
     const jivoChat = document.getElementById('jivoChat');
     if (jivoChat) {
         const jivoBar = document.getElementById('jivoChatBar');
@@ -2044,7 +2044,8 @@ document.addEventListener('DOMContentLoaded', () => {
     videoModalClose?.addEventListener('click', closeVideoModal);
     videoModalOverlay?.addEventListener('click', closeVideoModal);
 
- // 18. Плавное появление элементов при скролле (строго 1 раз сверху вниз + 1 раз снизу вверх)
+    
+    // 18. Плавное появление элементов при скролле (строго 1 раз сверху вниз + 1 раз снизу вверх)
     const revealGroups = [
         // Вертикальные / секционные блоки
         { selector: '.benefits .about-banner__info', mobileVertical: true },
@@ -2061,11 +2062,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { selector: '.footer', topDown: true },
 
         // Горизонтальные ряды карточек (слева направо волной при движении вниз)
-        { selector: '.benefits .about-glass-card', mobileVertical: false },
-        { selector: '.cars .car-card', mobileVertical: false },
-        { selector: '.process-section .process-card', mobileVertical: false },
-        { selector: '.gallery .video-card', mobileVertical: false },
-        { selector: '.reviews-section .review-card', mobileVertical: false }
+        { selector: '.benefits .about-glass-card', mobileVertical: false, isHorizontalSlider: true },
+        { selector: '.cars .car-card', mobileVertical: false, isHorizontalSlider: true },
+        { selector: '.process-section .process-card', mobileVertical: false, isHorizontalSlider: true },
+        { selector: '.gallery .video-card', mobileVertical: false, isHorizontalSlider: true },
+        { selector: '.reviews-section .review-card', mobileVertical: false, isHorizontalSlider: true }
     ];
 
     const revealElements = [];
@@ -2078,6 +2079,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.classList.add('reveal--top-down');
             } else if (group.mobileVertical) {
                 el.classList.add('reveal--vertical');
+            }
+
+            if (group.isHorizontalSlider) {
+                el.dataset.horizontalSlider = '1';
             }
 
             const staggerDelay = (index % 4) * 100;
@@ -2101,8 +2106,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (revealElements.length > 0) {
         const updateRevealStates = () => {
             const vh = window.innerHeight;
+            const isMobileSlider = window.innerWidth <= 1024;
 
             revealElements.forEach(el => {
+                // На мобильных экранах горизонтальные свайп-карточки после первого показа не прячем повторно
+                if (isMobileSlider && el.dataset.horizontalSlider === '1' && el.dataset.shownDown === '1') {
+                    el.classList.add('is-revealed');
+                    el.classList.remove('is-from-bottom');
+                    return;
+                }
+
                 // Если элемент уже отыграл оба прохода (вниз и вверх), больше никогда его не скрываем
                 if (el.dataset.shownDown === '1' && el.dataset.shownUp === '1') {
                     el.classList.add('is-revealed');
@@ -2149,7 +2162,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', updateRevealStates, { passive: true });
         updateRevealStates();
     }
-
 
     // 19. Ленивая подгрузка фоновых изображений карточек авто и видеообзоров
     const lazyBgElements = document.querySelectorAll('[data-bg]');

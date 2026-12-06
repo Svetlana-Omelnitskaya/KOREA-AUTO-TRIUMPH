@@ -2823,6 +2823,11 @@ select {
         max-width: 550px;
     }
 
+    .section-header__desc {
+        margin-bottom: 7px;
+        transform: none;
+    }
+
     .gallery .section-header__desc {
         max-width: 580px;
     }
@@ -2869,6 +2874,10 @@ select {
         border-radius: 20px 20px 0 0;
         -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
         mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    }
+
+    .gallery .slider-arrows {
+        transform: translateY(-15px);
     }
 
     .cta-banner__img {
@@ -3330,6 +3339,10 @@ select {
     .cars .slider-arrows,
     .popular-cars .slider-arrows {
         display: none;
+    }
+
+    .gallery .slider-arrows {
+        transform: none;
     }
 
     .cars__grid {
