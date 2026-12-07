@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'BMW 5-series',
             year: '2024',
-            priceByn: '210 463 Б',
+            priceByn: '137 175 Б',
             priceUsd: '$46 500',
             origin: 'из Кореи',
             img: 'img/car-bmw5.webp',
@@ -1544,46 +1544,49 @@ document.addEventListener('DOMContentLoaded', () => {
         updateGallerySlider();
     }
 
-    // 14. Таможенный калькулятор РБ (ставки ЕАЭС 2026 + Указ №140 + НБРБ API)
+
+    // 14. Курсы НБРБ + Таможенный калькулятор РБ (ставки ЕАЭС 2026 + Указ №140)
+    const rates = {
+        USD: 2.9943,
+        EUR: 3.2913
+    };
+
+    function updatePopularCarsByn(usdRate) {
+        document.querySelectorAll('.car-card__price-byn[data-usd]').forEach(el => {
+            const usd = parseFloat(el.getAttribute('data-usd'));
+            if (!isNaN(usd) && usd > 0) {
+                const byn = Math.round(usd * usdRate).toLocaleString('ru-RU');
+                el.textContent = `${byn} Б`;
+            }
+        });
+    }
+
+    // Сразу пересчитываем по базовому курсу до ответа сервера НБРБ на любых страницах
+    updatePopularCarsByn(rates.USD);
+
     const calcSection = document.getElementById('calculator');
-    if (calcSection) {
-        const rates = {
-            USD: 2.9943,
-            EUR: 3.2913
-        };
+    let isCalculated = false;
 
-        let isCalculated = false;
+    const nbrbBase = ['https://', 'api.', 'nbrb.', 'by/exrates/rates/'].join('');
+    Promise.all([
+        fetch(nbrbBase + '431').then(r => r.json()).catch(() => null),
+        fetch(nbrbBase + '451').then(r => r.json()).catch(() => null)
+    ]).then(([usdData, eurData]) => {
+        if (usdData?.Cur_OfficialRate) rates.USD = usdData.Cur_OfficialRate;
+        if (eurData?.Cur_OfficialRate) rates.EUR = eurData.Cur_OfficialRate;
 
-        function updatePopularCarsByn(usdRate) {
-            document.querySelectorAll('.car-card__price-byn[data-usd]').forEach(el => {
-                const usd = parseFloat(el.getAttribute('data-usd'));
-                if (!isNaN(usd) && usd > 0) {
-                    const byn = Math.round(usd * usdRate).toLocaleString('ru-RU');
-                    el.textContent = `${byn} Б`;
-                }
-            });
-        }
-
-        // Сразу пересчитываем по базовому курсу до ответа сервера НБРБ
         updatePopularCarsByn(rates.USD);
 
-        const nbrbBase = ['https://', 'api.', 'nbrb.', 'by/exrates/rates/'].join('');
-        Promise.all([
-            fetch(nbrbBase + '431').then(r => r.json()).catch(() => null),
-            fetch(nbrbBase + '451').then(r => r.json()).catch(() => null)
-        ]).then(([usdData, eurData]) => {
-            if (usdData?.Cur_OfficialRate) rates.USD = usdData.Cur_OfficialRate;
-            if (eurData?.Cur_OfficialRate) rates.EUR = eurData.Cur_OfficialRate;
-
-            updatePopularCarsByn(rates.USD);
-
+        if (calcSection) {
             if (isCalculated) {
                 calculateCustoms();
             } else {
                 resetDisplayToInitial();
             }
-        });
+        }
+    });
 
+    if (calcSection) {
         const state = {
             origin: 'korea',
             age: '3to5',
