@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svetlana-omelnitskaya.github.io/KOREA-AUTO-TRIUMPH/sitemap.xml
+Sitemap: https://korea-auto-triumph.by/sitemap.xml
