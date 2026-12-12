@@ -363,46 +363,51 @@
                 </div>
             </section>
 
-            <!-- CUSTOMS CALCULATOR SECTION (Таможенный калькулятор) -->
             <section class="section calc-section" id="calculator">
                 <div class="container">
-                    <div class="section-header">
+                    <div class="section-header section-header--align-end">
                         <div>
                             <span class="eyebrow">Расчет растаможки в Беларуси</span>
                             <h2 class="section-title">Таможенный калькулятор</h2>
                         </div>
                         <p class="section-header__desc">
-                            Оперативный расчёт таможенной пошлины, сборов и стоимости договора с учётом актуальных ставок РБ и Указа
-                            №140.
+                            Оперативный расчёт авто под ключ или таможенных платежей РБ по актуальным ставкам ЕАЭС, Указу №140 и курсам
+                            НБРБ.
                         </p>
                     </div>
-            
+                    
                     <div class="calc-card">
-                        <!-- Левая колонка: параметры автомобиля -->
+                        <!-- Левая колонка: Параметры -->
                         <div class="calc-card__inputs">
-                            <div class="calc-row-2">
-                                <div class="calc-field">
-                                    <label class="calc-label">Откуда везём авто</label>
-                                    <div class="calc-pills calc-pills--wrap" data-group="origin">
-                                        <button type="button" class="calc-pill active" data-value="korea">Корея</button>
-                                        <button type="button" class="calc-pill" data-value="europe">Европа</button>
-                                        <button type="button" class="calc-pill" data-value="china">Китай</button>
-                                        <button type="button" class="calc-pill" data-value="usa">США</button>
-                                    </div>
-                                </div>
-            
-                                <div class="calc-field">
-                                    <label class="calc-label">Возраст авто</label>
-                                    <div class="calc-pills calc-pills--wrap" data-group="age">
-                                        <button type="button" class="calc-pill" data-value="under3">До 3 лет</button>
-                                        <button type="button" class="calc-pill active" data-value="3to5">От 3 до 5 лет</button>
-                                        <button type="button" class="calc-pill" data-value="over5">Старше 5 лет</button>
-                                    </div>
+                            <div class="calc-field">
+                                <span class="calc-label">Откуда везём авто</span>
+                                <div class="calc-pills" data-group="origin">
+                                    <button type="button" class="calc-pill active" data-value="korea">Корея</button>
+                                    <button type="button" class="calc-pill" data-value="usa">США</button>
+                                    <button type="button" class="calc-pill" data-value="europe">Европа</button>
+                                    <button type="button" class="calc-pill" data-value="china">Китай</button>
                                 </div>
                             </div>
-            
+                            
+                            <div class="usa-route-box" id="usaRouteBox">
+                                <span class="calc-label">Маршрут доставки из США</span>
+                                <div class="calc-pills" data-group="usaRoute">
+                                    <button type="button" class="calc-pill active" data-value="klaipeda">Через Клайпеду (~3 000–3 500 $ +аукц. сбор)</button>
+                                    <button type="button" class="calc-pill" data-value="georgia">Через Грузию (~4 500–5 000 $ + аукц. сбор)</button>
+                                </div>
+                            </div>
+                            
                             <div class="calc-field">
-                                <label class="calc-label">Тип двигателя</label>
+                                <span class="calc-label">Возраст авто</span>
+                                <div class="calc-pills" data-group="age">
+                                    <button type="button" class="calc-pill" data-value="under3">До 3 лет</button>
+                                    <button type="button" class="calc-pill active" data-value="3to5">От 3 до 5 лет</button>
+                                    <button type="button" class="calc-pill" data-value="over5">Старше 5 лет</button>
+                                </div>
+                            </div>
+                            
+                            <div class="calc-field">
+                                <span class="calc-label">Тип двигателя</span>
                                 <div class="calc-pills calc-pills--wrap" data-group="engine">
                                     <button type="button" class="calc-pill active" data-value="petrol">Бензиновый</button>
                                     <button type="button" class="calc-pill" data-value="diesel">Дизельный</button>
@@ -410,107 +415,165 @@
                                     <button type="button" class="calc-pill" data-value="electric">Электрический</button>
                                 </div>
                             </div>
-            
+                            
                             <div class="calc-row-2">
                                 <div class="calc-field" id="calcVolumeField">
                                     <label class="calc-label" for="calcVolume">Объём двигателя, см³</label>
                                     <div class="calc-input-wrap">
-                                        <input type="number" id="calcVolume" min="500" max="7000" step="1"
-                                            placeholder="Например, 1998">
+                                        <input type="number" id="calcVolume" placeholder="Например, 1998" min="0" max="10000">
                                         <span class="calc-input-suffix">см³</span>
                                     </div>
                                 </div>
-            
+                            
                                 <div class="calc-field">
-                                    <label class="calc-label" for="calcPrice">Цена автомобиля</label>
+                                    <label class="calc-label" for="calcPrice">Цена лота на аукционе</label>
                                     <div class="calc-price-group">
-                                        <input type="number" id="calcPrice" min="1000" max="500000" step="100"
-                                            placeholder="Например, 22000">
+                                        <input type="number" id="calcPrice" placeholder="Например, 22000" min="0">
                                         <div class="calc-curr-switch" data-group="inputCurrency">
                                             <button type="button" class="calc-curr-btn active" data-value="USD">$</button>
                                             <button type="button" class="calc-curr-btn" data-value="EUR">€</button>
-                                            <button type="button" class="calc-curr-btn" data-value="BYN">Б</button>
+                                            <button type="button" class="calc-curr-btn" data-value="BYN">BYN</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-            
+                            
                             <div class="calc-bottom-bar">
                                 <label class="calc-toggle">
                                     <input type="checkbox" id="calcUkaz140">
                                     <span class="calc-toggle__track"></span>
                                     <span class="calc-toggle__text">Льготная растаможка (Указ №140 — 50%)</span>
                                 </label>
-            
-                                <div class="calc-actions">
-                                    <button type="button" class="btn calc-btn-apply" id="calcApplyBtn">Рассчитать</button>
-                                    <button type="button" class="calc-btn-reset" id="calcResetBtn">Сбросить</button>
-                                </div>
                             </div>
-            
+                            
+                            <div class="calc-actions">
+                                <button type="button" class="btn calc-btn-apply" id="calcApplyBtn">Рассчитать</button>
+                                <button type="button" class="btn calc-btn-reset" id="calcResetBtn">Сбросить</button>
+                            </div>
+                            
                             <p class="calc-note">
-                                <b>Важно!</b> Таможенные платежи рассчитываются в BYN по официальному курсу НБРБ на дату регистрации
-                                декларации. Для точного расчёта под ключ оставьте заявку менеджеру.
+                                <strong>Важно!</strong> Все расчёты на территории РБ (пошлина, утильсбор, услуги компании) производятся в
+                                белорусских рублях по курсу НБРБ на дату оформления и регистрации таможенной декларации, однако итоговая стоимость
+                                растаможки автомобиля может незначительно отличаться. Для проверки суммы в USD/EUR используйте кнопку «⇄ USD
+                                / EUR». Для получения точного расчета таможенных платежей и стоимости растаможки в Беларуси оставьте заявку на сайте
+                                или напишите нам в чат.
                             </p>
-            
+                            
                             <div class="calc-cta-row">
-                                <button type="button" class="btn calc-btn-cta" id="calcLeadBtn">Оставить заявку</button>
+                                <button type="button" class="btn calc-btn-cta" id="calcLeadBtn">
+                                    <span>Оставить заявку</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="calc-cta-info">
+                                    <span class="calc-cta-dot"></span>
+                                    <span>Менеджер свяжется за 10 мин и зафиксирует курс</span>
+                                </div>
                             </div>
                         </div>
-            
-                        <!-- Правая колонка: детализация расчёта -->
+                        
+                        <!-- Правая колонка: Смета -->
                         <div class="calc-card__result">
                             <div class="calc-result-head">
-                                <h3 class="calc-result-title">Расчёт стоимости</h3>
-                                <div class="calc-out-curr" data-group="outputCurrency">
-                                    <button type="button" class="calc-out-btn active" data-value="USD">USD</button>
-                                    <button type="button" class="calc-out-btn" data-value="EUR">EUR</button>
-                                    <button type="button" class="calc-out-btn" data-value="BYN">BYN</button>
+                                <h3 class="calc-result-title" id="calcResultHeading">Расчёт под ключ</h3>
+                                <div class="calc-mode-switch">
+                                    <label class="calc-toggle">
+                                        <input type="checkbox" id="calcCustomsOnly">
+                                        <span class="calc-toggle__track"></span>
+                                        <span class="calc-toggle__text">Только таможня</span>
+                                    </label>
                                 </div>
                             </div>
-            
+                            
                             <div class="calc-breakdown">
+                                <div class="calc-line" id="lineCarPrice">
+                                    <div>
+                                        <div class="calc-line__title" id="carPriceTitle">Стоимость авто на площадке</div>
+                                        <div class="calc-line__desc" id="carPriceDesc">Цена лота за рубежом в пересчёте по курсу НБРБ</div>
+                                    </div>
+                                    <div class="calc-line__val-wrap">
+                                        <span class="calc-line__val" id="resCarPrice">—</span>
+                                        <span class="calc-line__subval" id="resCarPriceOrig"></span>
+                                    </div>
+                                </div>
+                            
+                                <div class="calc-line" id="lineLogistics">
+                                    <div>
+                                        <div class="calc-line__title">Логистика и расходы за рубежом</div>
+                                        <div class="calc-line__desc" id="logisticsDesc">Маршрут Бусан — Владивосток — Минск (от 4 700 $)</div>
+                                    </div>
+                                    <div class="calc-line__val-wrap">
+                                        <span class="calc-line__val" id="resLogistics">—</span>
+                                        <span class="calc-line__subval" id="resLogisticsOrig"></span>
+                                    </div>
+                                </div>
+                            
                                 <div class="calc-line">
-                                    <div class="calc-line__info">
+                                    <div>
                                         <div class="calc-line__title">Таможенная пошлина</div>
-                                        <div class="calc-line__desc">
-                                            Авто до 3 лет — 48% от стоимости. Старше — ставка за см³ объёма, она растёт с возрастом
-                                            и объёмом. Электромобили — 15% от цены. Льготная растаможка — половина полной пошлины.
-                                        </div>
+                                        <div class="calc-line__desc">Единая ставка ЕАЭС в BYN по курсу евро НБРБ</div>
                                     </div>
-                                    <div class="calc-line__val" id="resDuty">—</div>
-                                </div>
-            
-                                <div class="calc-line">
-                                    <div class="calc-line__info">
-                                        <div class="calc-line__title">Услуги СВХ, таможенный и утиль сбор</div>
+                                    <div class="calc-line__val-wrap">
+                                        <span class="calc-line__val" id="resDuty">—</span>
+                                        <span class="calc-line__subval" id="resDutyEur"></span>
                                     </div>
-                                    <div class="calc-line__val" id="resSvh">$650</div>
                                 </div>
-            
+                            
                                 <div class="calc-line">
-                                    <div class="calc-line__info">
+                                    <div>
+                                        <div class="calc-line__title">Утилизационный и таможенный сборы</div>
+                                        <div class="calc-line__desc" id="utilDesc">Утильсбор (1 282,02 BYN) + тамож. оформление (120 BYN)</div>
+                                    </div>
+                                    <div class="calc-line__val-wrap">
+                                        <span class="calc-line__val" id="resUtilAndFee">1 402 BYN</span>
+                                    </div>
+                                </div>
+                            
+                                <div class="calc-line">
+                                    <div>
+                                        <div class="calc-line__title">Услуги СВХ и декларанта</div>
+                                        <div class="calc-line__desc">Ориентировочно при оформлении на таможне в Минске</div>
+                                    </div>
+                                    <div class="calc-line__val-wrap">
+                                        <span class="calc-line__val" id="resSvh">600 BYN</span>
+                                    </div>
+                                </div>
+                            
+                                <div class="calc-line" id="lineContract">
+                                    <div>
                                         <div class="calc-line__title">Договор Korea Auto Triumph</div>
+                                        <div class="calc-line__desc">Подбор, проверка, сопровождение сделки и логистики</div>
                                     </div>
-                                    <div class="calc-line__val" id="resContract">$250</div>
+                                    <div class="calc-line__val-wrap">
+                                        <span class="calc-line__val" id="resContract">750 BYN</span>
+                                    </div>
                                 </div>
                             </div>
-            
+                            
                             <div class="calc-total-box">
                                 <div class="calc-total-box__top">
-                                    <span class="calc-total-box__label">Итоговая стоимость таможенных платежей и услуг</span>
-                                    <span class="calc-total-box__sum" id="resTotal">—</span>
+                                    <span class="calc-total-box__label" id="totalBoxLabel">Итоговая стоимость под ключ</span>
+                                    <div class="calc-total-box__sum-group">
+                                        <span class="calc-total-box__sum" id="resTotal">—</span>
+                                        <button type="button" class="nbrb-conv-btn" id="openTotalConvBtn"
+                                            title="Посмотреть эквивалент в USD/EUR по курсу НБРБ">
+                                            ⇄ USD / EUR
+                                        </button>
+                                    </div>
                                 </div>
-                                <p class="calc-total-box__hint">
-                                    Таможенная пошлина плюс услуги СВХ, таможенный, утилизационный сборы и договор компании. Точная
-                                    сумма зависит от курса НБРБ на дату оформления.
-                                </p>
+                                <div class="calc-total-box__hint">
+                                    Расчёт носит справочный характер. Нажмите «⇄ USD / EUR» для конвертации по официальному курсу Нацбанка
+                                    РБ.
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-    
+
             <section class="section cars" id="catalog">
                 <div class="container">
                     <div class="section-header">
@@ -542,8 +605,8 @@
                     </div>
             
                     <div class="cars__grid" id="carsGrid"></div>
-            
-                    <p class="cars__note">Фотографии представлены для примера. Цены рассчитаны под ключ автоматически по курсу НБРБ и текущим тарифам.</p>
+                    <p class="cars__note">Фотографии представлены для примера. Цены указаны под ключ в белорусских рублях по курсу НБРБ. Для
+                        пересчёта в USD или EUR нажмите «⇄» рядом с ценой.</p>
                     <div class="cars__dots" id="carsDots" aria-label="Навигация по автомобилям"></div>
                 </div>
             </section>
@@ -959,6 +1022,45 @@
                     </label>
                     <button type="submit" class="btn btn--red btn--full">Отправить заявку</button>
                 </form>
+            </div>
+        </div>
+
+        <!-- Модальное окно независимого конвертера валют НБРБ -->
+        <div class="modal" id="nbrbConverterModal" aria-hidden="true">
+            <div class="modal__overlay" id="convOverlay"></div>
+            <div class="modal__content">
+                <button type="button" class="modal__close" id="closeConvBtn">&times;</button>
+                <h3 class="modal__title">Конвертер валют НБРБ</h3>
+                <p class="modal__subtitle">
+                    Справочный пересчёт суммы по официальному курсу Национального банка Республики Беларусь.
+                </p>
+                <div class="conv-box">
+                    <div class="conv-row">
+                        <div>
+                            <div class="conv-row__code">BYN</div>
+                            <div class="conv-row__name">Белорусский рубль</div>
+                        </div>
+                        <input type="number" id="convInputByn" step="any" placeholder="0">
+                    </div>
+                    <div class="conv-row">
+                        <div>
+                            <div class="conv-row__code">USD</div>
+                            <div class="conv-row__name">Доллар США (курс НБРБ)</div>
+                        </div>
+                        <input type="number" id="convInputUsd" step="any" placeholder="0">
+                    </div>
+                    <div class="conv-row">
+                        <div>
+                            <div class="conv-row__code">EUR</div>
+                            <div class="conv-row__name">Евро (курс НБРБ)</div>
+                        </div>
+                        <input type="number" id="convInputEur" step="any" placeholder="0">
+                    </div>
+                    <div class="conv-rate-info" id="convRateBanner">
+                        Актуальный курс НБРБ: 1 USD = 2.9943 BYN<br>
+                        1 EUR = 3.2913 BYN
+                    </div>
+                </div>
             </div>
         </div>
 

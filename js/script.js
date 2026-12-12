@@ -412,18 +412,46 @@ document.addEventListener('DOMContentLoaded', () => {
         updateArrowsState();
     }
 
+    const bynSymbolSvg = '<span class="byn-sign" title="Белорусский рубль"><svg viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 2H14.5V4.6H6V8.4H11.2C14.1 8.4 16 10.1 16 13.1C16 16.2 14.1 18 11 18H3V2ZM6 15.4H10.7C12.2 15.4 13.1 14.6 13.1 13.1C13.1 11.7 12.2 10.9 10.7 10.9H6V15.4Z" fill="currentColor"/><rect x="1" y="9.1" width="10.5" height="2" fill="currentColor"/></svg></span>';
+
+    const rates = {
+        USD: 2.9943,
+        EUR: 3.2913
+    };
 
     // 5. Popular Cars Carousel (Рендер карточек + стрелки на ПК + свайп-слайдер на <= 1024px)//
     const carsGrid = document.getElementById('carsGrid');
     const carsPrevBtn = document.getElementById('carsPrev');
     const carsNextBtn = document.getElementById('carsNext');
     const carsDotsContainer = document.getElementById('carsDots');
-
-            const popularCars = [
+    
+    const popularCars = [
+        {
+            title: 'BMW M850i xDrive',
+            year: '2025',
+            priceUsd: '$87 000',
+            origin: 'из Кореи',
+            fuel: 'Бензин',
+            volume: '4 395 см³',
+            mileage: '12 000 км',
+            drive: 'Полный',
+            power: '530 л.с.',
+            badge: 'Доступна к заказу',
+            img: 'img/car-0.webp',
+            images: [
+                'img/car-bmwM850i.webp',
+                'img/car-1.webp',
+                'img/car-2.webp',
+                'img/car-3.webp',
+                'img/car-4.webp',
+                'img/car-5.webp',
+                'img/car-6.webp',
+                'img/car-7.webp'
+            ]
+        },
         {
             title: 'Hyundai Palisade',
             year: '2022',
-            priceByn: '85 405 Б',
             priceUsd: '$28 950',
             origin: 'из Кореи',
             img: 'img/car-palisade.webp',
@@ -436,7 +464,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Hyundai Tucson',
             year: '2022',
-            priceByn: '68 290 Б',
             priceUsd: '$23 150',
             origin: 'из Кореи',
             img: 'img/car-tucson.webp',
@@ -449,7 +476,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'BMW 5-series',
             year: '2024',
-            priceByn: '137 175 Б',
             priceUsd: '$46 500',
             origin: 'из Кореи',
             img: 'img/car-bmw5.webp',
@@ -462,7 +488,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'BMW 3-series',
             year: '2022',
-            priceByn: '92 925 Б',
             priceUsd: '$31 500',
             origin: 'из Кореи',
             img: 'img/car-bmw3.webp',
@@ -475,7 +500,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Hyundai Santa Fe',
             year: '2023',
-            priceByn: '82 450 Б',
             priceUsd: '$27 950',
             origin: 'из Кореи',
             img: 'img/car-santafe.webp',
@@ -488,7 +512,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Genesis GV80',
             year: '2022',
-            priceByn: '72 924 Б',
             priceUsd: '$24 720',
             origin: 'из Кореи',
             img: 'img/car-genesis.webp',
@@ -501,7 +524,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'BMW X5',
             year: '2024',
-            priceByn: '162 340 Б',
             priceUsd: '$55 050',
             origin: 'из Кореи',
             img: 'img/car-bmwx5.webp',
@@ -514,7 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'BMW X6',
             year: '2024',
-            priceByn: '236 059 Б',
             priceUsd: '$80 020',
             origin: 'из Кореи',
             img: 'img/car-bmwx6.webp',
@@ -527,7 +548,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Kia Carnival',
             year: '2023',
-            priceByn: '80 860 Б',
             priceUsd: '$27 410',
             origin: 'из Кореи',
             img: 'img/car-carnival.webp',
@@ -540,7 +560,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Kia Mohave',
             year: '2021',
-            priceByn: '79 060 Б',
             priceUsd: '$26 800',
             origin: 'из Кореи',
             img: 'img/car-mohave.webp',
@@ -553,7 +572,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Kia Sorento',
             year: '2023',
-            priceByn: '79 945 Б',
             priceUsd: '$27 100',
             origin: 'из Кореи',
             img: 'img/car-sorento.webp',
@@ -566,7 +584,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Mercedes-Benz GLE-Class',
             year: '2024',
-            priceByn: '256 885 Б',
             priceUsd: '$87 080',
             origin: 'из Кореи',
             img: 'img/car-gle.webp',
@@ -579,7 +596,6 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Mercedes-Benz GLC-Class',
             year: '2024',
-            priceByn: '68 175 Б',
             priceUsd: '$23 110',
             origin: 'из Кореи',
             img: 'img/car-glc.webp',
@@ -599,11 +615,39 @@ document.addEventListener('DOMContentLoaded', () => {
         drive: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M7 8.5v7"/><path d="M17 8.5v7"/><path d="M7 12h10"/></svg>`,
         power: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
     };
-
+    
     if (carsGrid) {
-        carsGrid.innerHTML = popularCars.map(car => `
+        carsGrid.innerHTML = popularCars.map(car => {
+            const rawUsd = parseFloat(car.priceUsd.replace(/\D/g, '')) || 0;
+            const calcByn = Math.round(rawUsd * rates.USD);
+            const hasGallery = Array.isArray(car.images) && car.images.length > 1;
+            const badgeHtml = car.badge
+                ? `<span class="car-card__badge"><span class="car-card__badge-dot"></span>${car.badge}</span>`
+                : '';
+
+            const mediaHtml = hasGallery
+                ? `
+                    <div class="car-card__img-wrap">
+                        ${badgeHtml}
+                        <div class="car-gallery-track">
+                            ${car.images.map(src => `<div class="car-gallery-slide" style="background-image: url('${src}')"></div>`).join('')}
+                        </div>
+                        <button type="button" class="car-gallery-arrow car-gallery-arrow--prev" aria-label="Предыдущее фото">&#8249;</button>
+                        <button type="button" class="car-gallery-arrow car-gallery-arrow--next" aria-label="Следующее фото">&#8250;</button>
+                        <div class="car-gallery-dots">
+                            ${car.images.map((_, i) => `<span class="car-gallery-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+                        </div>
+                    </div>
+                `
+                : `
+                    <div class="car-card__img-wrap" style="background-image: url('${car.img}')">
+                        ${badgeHtml}
+                    </div>
+                `;
+
+            return `
             <article class="car-card open-modal-btn" data-car="${car.title} (${car.year})">
-                <div class="car-card__img-wrap" style="background-image: url('${car.img}')"></div>
+                ${mediaHtml}
                 <div class="car-card__body">
                     <div class="car-card__top-row">
                         <h3 class="car-card__title">${car.title}</h3>
@@ -611,8 +655,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="car-card__price-row">
                         <div class="car-card__prices-inline">
-                            <span class="car-card__price-byn" data-usd="${car.priceUsd.replace(/\D/g, '')}">${car.priceByn}</span>
-                            <span class="car-card__price-usd">${car.priceUsd}</span>
+                            <span class="car-card__price-byn" data-usd="${rawUsd}">${calcByn.toLocaleString('ru-RU')} ${bynSymbolSvg}</span>
+                            <button type="button" class="car-card__conv-btn" data-open-converter="${calcByn}" title="Пересчитать в USD / EUR по курсу НБРБ">⇄</button>
                         </div>
                         <span class="car-card__origin">${car.origin}</span>
                     </div>
@@ -629,7 +673,32 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             </article>
-        `).join('');
+        `;
+        }).join('');
+
+        // Логика внутреннего фото-слайдера (стрелки на ПК + синхронизация точек при свайпе пальцем)
+        carsGrid.querySelectorAll('.car-gallery-track').forEach(track => {
+            const wrap = track.closest('.car-card__img-wrap');
+            const dots = wrap.querySelectorAll('.car-gallery-dot');
+            const prevBtn = wrap.querySelector('.car-gallery-arrow--prev');
+            const nextBtn = wrap.querySelector('.car-gallery-arrow--next');
+
+            prevBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+            });
+
+            nextBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+            });
+
+            track.addEventListener('scroll', () => {
+                if (!track.clientWidth) return;
+                const idx = Math.round(track.scrollLeft / track.clientWidth);
+                dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            }, { passive: true });
+        });
 
         const carCards = Array.from(carsGrid.children);
         let carOffset = 0;
@@ -694,11 +763,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (isVisible) {
                     card.classList.add('is-revealed');
                     card.dataset.shownDown = '1';
-                    const bgEl = card.querySelector('[data-bg]');
-                    if (bgEl) {
-                        bgEl.style.backgroundImage = `url('${bgEl.dataset.bg}')`;
-                        bgEl.removeAttribute('data-bg');
-                    }
                 }
             });
 
@@ -765,7 +829,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('.open-modal-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            if (e.target.closest('.car-card__conv-btn') || e.target.closest('.car-gallery-arrow')) return;
             const carName = btn.getAttribute('data-car');
             openModal(carName ? `Бронирование автомобиля: ${carName}` : null);
         });
@@ -1544,167 +1609,278 @@ document.addEventListener('DOMContentLoaded', () => {
         updateGallerySlider();
     }
 
-
-    // 14. Курсы НБРБ + Таможенный калькулятор РБ (ставки ЕАЭС 2026 + Указ №140)
-    const rates = {
-        USD: 2.9943,
-        EUR: 3.2913
-    };
-
+    // 14. Курсы НБРБ + Таможенный калькулятор РБ + Универсальный конвертер валют
     function updatePopularCarsByn(usdRate) {
         document.querySelectorAll('.car-card__price-byn[data-usd]').forEach(el => {
             const usd = parseFloat(el.getAttribute('data-usd'));
             if (!isNaN(usd) && usd > 0) {
-                const byn = Math.round(usd * usdRate).toLocaleString('ru-RU');
-                el.textContent = `${byn} Б`;
+                const bynVal = Math.round(usd * usdRate);
+                el.innerHTML = bynVal.toLocaleString('ru-RU') + ' ' + bynSymbolSvg;
+                const convBtn = el.parentElement?.querySelector('.car-card__conv-btn');
+                if (convBtn) {
+                    convBtn.setAttribute('data-open-converter', bynVal);
+                }
             }
         });
     }
 
-    // Сразу пересчитываем по базовому курсу до ответа сервера НБРБ на любых страницах
     updatePopularCarsByn(rates.USD);
 
     const calcSection = document.getElementById('calculator');
-    let isCalculated = false;
-
-    const nbrbBase = ['https://', 'api.', 'nbrb.', 'by/exrates/rates/'].join('');
-    Promise.all([
-        fetch(nbrbBase + '431').then(r => r.json()).catch(() => null),
-        fetch(nbrbBase + '451').then(r => r.json()).catch(() => null)
-    ]).then(([usdData, eurData]) => {
-        if (usdData?.Cur_OfficialRate) rates.USD = usdData.Cur_OfficialRate;
-        if (eurData?.Cur_OfficialRate) rates.EUR = eurData.Cur_OfficialRate;
-
-        updatePopularCarsByn(rates.USD);
-
-        if (calcSection) {
-            if (isCalculated) {
-                calculateCustoms();
-            } else {
-                resetDisplayToInitial();
-            }
-        }
-    });
+    let lastTotalByn = 0;
+    let recalcFn = null;
 
     if (calcSection) {
-        const state = {
+        const calcState = {
             origin: 'korea',
+            usaRoute: 'klaipeda',
             age: '3to5',
             engine: 'petrol',
             inputCurrency: 'USD',
-            outputCurrency: 'USD'
+            customsOnly: false
         };
 
+        const usaRouteBox = document.getElementById('usaRouteBox');
         const volumeInput = document.getElementById('calcVolume');
         const volumeField = document.getElementById('calcVolumeField');
         const priceInput = document.getElementById('calcPrice');
         const ukaz140Checkbox = document.getElementById('calcUkaz140');
+        const customsOnlyCheckbox = document.getElementById('calcCustomsOnly');
 
-        const resDuty = document.getElementById('resDuty');
-        const resSvh = document.getElementById('resSvh');
-        const resContract = document.getElementById('resContract');
-        const resTotal = document.getElementById('resTotal');
-
-        function formatMoney(amountByn, targetCurr) {
-            let val = amountByn;
-            if (targetCurr === 'USD') val = amountByn / rates.USD;
-            if (targetCurr === 'EUR') val = amountByn / rates.EUR;
-
-            const rounded = Math.round(val).toLocaleString('ru-RU');
-            if (targetCurr === 'USD') return `$${rounded}`;
-            if (targetCurr === 'EUR') return `€${rounded}`;
-            return `${rounded} BYN`;
+        function formatBynHtml(val) {
+            return Math.round(val).toLocaleString('ru-RU') + ' ' + bynSymbolSvg;
         }
 
-        function resetDisplayToInitial() {
-            const svhAndUtilByn = 650 * rates.USD;
-            const contractByn = 750;
-
-            if (resDuty) resDuty.textContent = '—';
-            if (resSvh) resSvh.textContent = formatMoney(svhAndUtilByn, state.outputCurrency);
-            if (resContract) resContract.textContent = formatMoney(contractByn, state.outputCurrency);
-            if (resTotal) resTotal.textContent = '—';
+        function estimateUsaAuctionFee(lotUsd) {
+            if (lotUsd <= 5000) return 550;
+            if (lotUsd <= 15000) return 750;
+            if (lotUsd <= 30000) return 950;
+            return 1150;
         }
 
-        function calculateCustoms() {
-            const rawPriceStr = priceInput?.value.trim() || '';
-            const rawVolumeStr = volumeInput?.value.trim() || '';
-            const rawPrice = Math.max(0, parseFloat(rawPriceStr) || 0);
-            const volume = Math.max(0, parseInt(rawVolumeStr, 10) || 0);
+        function calculateAll() {
+            const rawPrice = Math.max(0, parseFloat(priceInput?.value) || 0);
+            const volume = Math.max(0, parseInt(volumeInput?.value, 10) || 0);
             const isUkaz140 = ukaz140Checkbox?.checked || false;
+            const isCustomsOnly = calcState.customsOnly;
 
-            const hasInput = state.engine === 'electric' ? rawPrice > 0 : (rawPrice > 0 || volume > 0);
+            document.getElementById('calcResultHeading').textContent = isCustomsOnly ? 'Расчёт таможни' : 'Расчёт под ключ';
+            document.getElementById('totalBoxLabel').textContent = isCustomsOnly ? 'Итого таможенные платежи' : 'Итоговая стоимость под ключ';
+
+            const lineCarPrice = document.getElementById('lineCarPrice');
+            const lineLogistics = document.getElementById('lineLogistics');
+            const lineContract = document.getElementById('lineContract');
+
+            if (isCustomsOnly) {
+                lineCarPrice?.classList.add('calc-line--ref');
+                document.getElementById('carPriceTitle').textContent = 'Стоимость авто (справочно)';
+                document.getElementById('carPriceDesc').textContent = 'Не входит в итог таможенных платежей';
+                lineLogistics?.classList.add('is-hidden-in-customs');
+                lineContract?.classList.add('is-hidden-in-customs');
+            } else {
+                lineCarPrice?.classList.remove('calc-line--ref');
+                document.getElementById('carPriceTitle').textContent = 'Стоимость авто на площадке';
+                document.getElementById('carPriceDesc').textContent = 'Цена лота за рубежом в пересчёте по курсу НБРБ';
+                lineLogistics?.classList.remove('is-hidden-in-customs');
+                lineContract?.classList.remove('is-hidden-in-customs');
+            }
+
+            const utilByn = calcState.age === 'under3' ? 624.92 : 1282.02;
+            const customsFeeByn = 120;
+            const utilAndFeeTotalByn = utilByn + customsFeeByn;
+
+            document.getElementById('utilDesc').textContent = 'Утильсбор (' + utilByn.toLocaleString('ru-RU') + ' BYN) + тамож. оформление (120 BYN)';
+            document.getElementById('resUtilAndFee').innerHTML = formatBynHtml(utilAndFeeTotalByn);
+
+            let logisticsUsd = 0;
+            let logisticsText = '';
+
+            if (calcState.origin === 'korea') {
+                logisticsUsd = 4700;
+                logisticsText = 'Маршрут Бусан — Владивосток — Минск (от 4 700 $)';
+            } else if (calcState.origin === 'usa') {
+                const priceInUsd = calcState.inputCurrency === 'USD'
+                    ? rawPrice
+                    : (calcState.inputCurrency === 'EUR' ? (rawPrice * rates.EUR / rates.USD) : (rawPrice / rates.USD));
+                const aucFee = estimateUsaAuctionFee(priceInUsd || 15000);
+
+                if (calcState.usaRoute === 'klaipeda') {
+                    logisticsUsd = 3250 + aucFee;
+                    logisticsText = 'Через Клайпеду (~3 250 $) + аукц. сбор (~' + aucFee + ' $)';
+                } else {
+                    logisticsUsd = 4750 + aucFee;
+                    logisticsText = 'Через Грузию (~4 750 $) + аукц. сбор (~' + aucFee + ' $)';
+                }
+            } else if (calcState.origin === 'china') {
+                logisticsUsd = 2600;
+                logisticsText = 'Доставка из Китая до Минска + экспорт (~2 600 $)';
+            } else {
+                logisticsUsd = Math.round((1800 * rates.EUR) / rates.USD);
+                logisticsText = 'Автовоз из Европы до Минска + EX-1 (~1 800 €)';
+            }
+
+            const logisticsByn = logisticsUsd * rates.USD;
+            document.getElementById('logisticsDesc').textContent = logisticsText;
+
+            const applyBtn = document.getElementById('calcApplyBtn');
+            const totalBox = document.querySelector('.calc-total-box');
+
+            const hasInput = calcState.engine === 'electric' ? rawPrice > 0 : (rawPrice > 0 && volume > 0);
             if (!hasInput) {
-                isCalculated = false;
-                resetDisplayToInitial();
+                applyBtn?.classList.remove('is-ready');
+                totalBox?.classList.remove('is-calculated');
+
+                document.getElementById('resCarPrice').textContent = '—';
+                document.getElementById('resCarPriceOrig').textContent = '';
+                document.getElementById('resLogistics').textContent = '—';
+                document.getElementById('resLogisticsOrig').textContent = '';
+                document.getElementById('resDuty').textContent = '—';
+                document.getElementById('resDutyEur').textContent = '';
+                document.getElementById('resSvh').innerHTML = formatBynHtml(600);
+                document.getElementById('resContract').innerHTML = formatBynHtml(750);
+                document.getElementById('resTotal').textContent = '—';
+                lastTotalByn = 0;
                 return;
             }
 
-            isCalculated = true;
+            applyBtn?.classList.add('is-ready');
+            totalBox?.classList.add('is-calculated');
+
+            document.getElementById('resLogistics').innerHTML = (calcState.origin === 'korea' ? 'от ' : '') + formatBynHtml(logisticsByn);
+            document.getElementById('resLogisticsOrig').textContent = calcState.origin === 'korea'
+                ? 'от $' + logisticsUsd.toLocaleString('ru-RU')
+                : '≈ $' + logisticsUsd.toLocaleString('ru-RU');
 
             let priceByn = rawPrice;
-            if (state.inputCurrency === 'USD') priceByn = rawPrice * rates.USD;
-            if (state.inputCurrency === 'EUR') priceByn = rawPrice * rates.EUR;
+            if (calcState.inputCurrency === 'USD') priceByn = rawPrice * rates.USD;
+            if (calcState.inputCurrency === 'EUR') priceByn = rawPrice * rates.EUR;
             const priceEur = priceByn / rates.EUR;
 
-            let dutyEur = 0;
+            document.getElementById('resCarPrice').innerHTML = formatBynHtml(priceByn);
+            document.getElementById('resCarPriceOrig').textContent = calcState.inputCurrency !== 'BYN'
+                ? rawPrice.toLocaleString('ru-RU') + ' ' + calcState.inputCurrency
+                : '';
 
-            if (state.engine === 'electric') {
-                dutyEur = priceEur * 0.15;
-            } else if (state.age === 'under3') {
+            let dutyEur = 0;
+            if (calcState.engine === 'electric') {
+                dutyEur = 0;
+            } else if (calcState.age === 'under3') {
                 let pct = 0.48;
                 let minPerCm3 = 2.5;
-
-                if (priceEur <= 8500) {
-                    pct = 0.54;
-                    minPerCm3 = 2.5;
-                } else if (priceEur <= 16700) {
-                    minPerCm3 = 3.5;
-                } else if (priceEur <= 42300) {
-                    minPerCm3 = 5.5;
-                } else if (priceEur <= 84500) {
-                    minPerCm3 = 7.5;
-                } else if (priceEur <= 169000) {
-                    minPerCm3 = 15.0;
-                } else {
-                    minPerCm3 = 20.0;
-                }
-
+                if (priceEur <= 8500) { pct = 0.54; minPerCm3 = 2.5; }
+                else if (priceEur <= 16700) minPerCm3 = 3.5;
+                else if (priceEur <= 42300) minPerCm3 = 5.5;
+                else if (priceEur <= 84500) minPerCm3 = 7.5;
+                else if (priceEur <= 169000) minPerCm3 = 15.0;
+                else minPerCm3 = 20.0;
                 dutyEur = Math.max(priceEur * pct, volume * minPerCm3);
-            } else if (state.age === '3to5') {
-                let ratePerCm3 = 1.5;
-                if (volume > 3000) ratePerCm3 = 3.6;
-                else if (volume > 2300) ratePerCm3 = 3.0;
-                else if (volume > 1800) ratePerCm3 = 2.7;
-                else if (volume > 1500) ratePerCm3 = 2.5;
-                else if (volume > 1000) ratePerCm3 = 1.7;
-
-                dutyEur = volume * ratePerCm3;
+            } else if (calcState.age === '3to5') {
+                let rate = 1.5;
+                if (volume > 3000) rate = 3.6;
+                else if (volume > 2300) rate = 3.0;
+                else if (volume > 1800) rate = 2.7;
+                else if (volume > 1500) rate = 2.5;
+                else if (volume > 1000) rate = 1.7;
+                dutyEur = volume * rate;
             } else {
-                let ratePerCm3 = 3.0;
-                if (volume > 3000) ratePerCm3 = 5.7;
-                else if (volume > 2300) ratePerCm3 = 5.0;
-                else if (volume > 1800) ratePerCm3 = 4.8;
-                else if (volume > 1500) ratePerCm3 = 3.5;
-                else if (volume > 1000) ratePerCm3 = 3.2;
-
-                dutyEur = volume * ratePerCm3;
+                let rate = 3.0;
+                if (volume > 3000) rate = 5.7;
+                else if (volume > 2300) rate = 5.0;
+                else if (volume > 1800) rate = 4.8;
+                else if (volume > 1500) rate = 3.5;
+                else if (volume > 1000) rate = 3.2;
+                dutyEur = volume * rate;
             }
 
-            if (isUkaz140) {
-                dutyEur *= 0.5;
-            }
+            if (isUkaz140) dutyEur *= 0.5;
 
             const dutyByn = dutyEur * rates.EUR;
-            const svhAndUtilByn = 650 * rates.USD;
+            const svhByn = 600;
             const contractByn = 750;
-            const totalByn = dutyByn + svhAndUtilByn + contractByn;
 
-            if (resDuty) resDuty.textContent = formatMoney(dutyByn, state.outputCurrency);
-            if (resSvh) resSvh.textContent = formatMoney(svhAndUtilByn, state.outputCurrency);
-            if (resContract) resContract.textContent = formatMoney(contractByn, state.outputCurrency);
-            if (resTotal) resTotal.textContent = formatMoney(totalByn, state.outputCurrency);
+            document.getElementById('resDuty').innerHTML = formatBynHtml(dutyByn);
+            document.getElementById('resDutyEur').textContent = calcState.engine === 'electric'
+                ? 'Льгота 0% (электро)'
+                : '€' + Math.round(dutyEur).toLocaleString('ru-RU');
+
+            document.getElementById('resSvh').innerHTML = formatBynHtml(svhByn);
+            document.getElementById('resContract').innerHTML = formatBynHtml(contractByn);
+
+            const totalByn = isCustomsOnly
+                ? (dutyByn + utilAndFeeTotalByn + svhByn)
+                : (priceByn + logisticsByn + dutyByn + utilAndFeeTotalByn + svhByn + contractByn);
+
+            lastTotalByn = totalByn;
+            document.getElementById('resTotal').innerHTML = formatBynHtml(totalByn);
         }
+
+        let isSubmitted = false;
+
+        function updateReadyState() {
+            const rawPrice = Math.max(0, parseFloat(priceInput?.value) || 0);
+            const volume = Math.max(0, parseInt(volumeInput?.value, 10) || 0);
+            const hasInput = calcState.engine === 'electric' ? rawPrice > 0 : (rawPrice > 0 && volume > 0);
+            const applyBtn = document.getElementById('calcApplyBtn');
+
+            if (hasInput) {
+                applyBtn?.classList.add('is-ready');
+            } else {
+                applyBtn?.classList.remove('is-ready');
+                isSubmitted = false;
+                clearResults();
+            }
+            return hasInput;
+        }
+
+        function clearResults() {
+            const totalBox = document.querySelector('.calc-total-box');
+            totalBox?.classList.remove('is-calculated');
+
+            const isCustomsOnly = calcState.customsOnly;
+            document.getElementById('calcResultHeading').textContent = isCustomsOnly ? 'Расчёт таможни' : 'Расчёт под ключ';
+            document.getElementById('totalBoxLabel').textContent = isCustomsOnly ? 'Итого таможенные платежи' : 'Итоговая стоимость под ключ';
+
+            const lineCarPrice = document.getElementById('lineCarPrice');
+            const lineLogistics = document.getElementById('lineLogistics');
+            const lineContract = document.getElementById('lineContract');
+
+            if (isCustomsOnly) {
+                lineCarPrice?.classList.add('calc-line--ref');
+                document.getElementById('carPriceTitle').textContent = 'Стоимость авто (справочно)';
+                document.getElementById('carPriceDesc').textContent = 'Не входит в итог таможенных платежей';
+                lineLogistics?.classList.add('is-hidden-in-customs');
+                lineContract?.classList.add('is-hidden-in-customs');
+            } else {
+                lineCarPrice?.classList.remove('calc-line--ref');
+                document.getElementById('carPriceTitle').textContent = 'Стоимость авто на площадке';
+                document.getElementById('carPriceDesc').textContent = 'Цена лота за рубежом в пересчёте по курсу НБРБ';
+                lineLogistics?.classList.remove('is-hidden-in-customs');
+                lineContract?.classList.remove('is-hidden-in-customs');
+            }
+
+            const utilByn = calcState.age === 'under3' ? 624.92 : 1282.02;
+            document.getElementById('utilDesc').textContent = 'Утильсбор (' + utilByn.toLocaleString('ru-RU') + ' BYN) + тамож. оформление (120 BYN)';
+            document.getElementById('resUtilAndFee').innerHTML = formatBynHtml(utilByn + 120);
+
+            document.getElementById('resCarPrice').textContent = '—';
+            document.getElementById('resCarPriceOrig').textContent = '';
+            document.getElementById('resLogistics').textContent = '—';
+            document.getElementById('resLogisticsOrig').textContent = '';
+            document.getElementById('resDuty').textContent = '—';
+            document.getElementById('resDutyEur').textContent = '';
+            document.getElementById('resSvh').innerHTML = formatBynHtml(600);
+            document.getElementById('resContract').innerHTML = formatBynHtml(750);
+            document.getElementById('resTotal').textContent = '—';
+            lastTotalByn = 0;
+        }
+
+        recalcFn = () => {
+            if (isSubmitted) {
+                calculateAll();
+            } else {
+                clearResults();
+            }
+        };
 
         calcSection.querySelectorAll('[data-group]').forEach(group => {
             const groupName = group.getAttribute('data-group');
@@ -1712,68 +1888,138 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.addEventListener('click', () => {
                     group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    state[groupName] = btn.getAttribute('data-value');
+                    calcState[groupName] = btn.getAttribute('data-value');
 
-                    if (groupName === 'engine' && volumeField) {
-                        volumeField.classList.toggle('is-disabled', state.engine === 'electric');
+                    if (groupName === 'origin') {
+                        usaRouteBox?.classList.toggle('is-visible', calcState.origin === 'usa');
                     }
-                    if (isCalculated) {
-                        calculateCustoms();
-                    } else if (groupName === 'outputCurrency') {
-                        resetDisplayToInitial();
+                    if (groupName === 'engine') {
+                        volumeField?.classList.toggle('is-disabled', calcState.engine === 'electric');
+                    }
+
+                    updateReadyState();
+                    if (isSubmitted) {
+                        calculateAll();
+                    } else {
+                        clearResults();
                     }
                 });
             });
         });
 
         ukaz140Checkbox?.addEventListener('change', () => {
-            if (isCalculated) calculateCustoms();
+            if (isSubmitted) calculateAll();
         });
 
-        document.getElementById('calcApplyBtn')?.addEventListener('click', calculateCustoms);
+        customsOnlyCheckbox?.addEventListener('change', () => {
+            calcState.customsOnly = customsOnlyCheckbox.checked;
+            if (isSubmitted) {
+                calculateAll();
+            } else {
+                clearResults();
+            }
+        });
 
-        [volumeInput, priceInput].forEach(inp => {
-            inp?.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    calculateCustoms();
-                }
-            });
+        // При вводе текста только проверяем готовность и подсвечиваем кнопку «Рассчитать»
+        priceInput?.addEventListener('input', updateReadyState);
+        volumeInput?.addEventListener('input', updateReadyState);
+
+        // Запуск расчёта строго по клику на кнопку «Рассчитать»
+        document.getElementById('calcApplyBtn')?.addEventListener('click', () => {
+            if (!updateReadyState()) return;
+            isSubmitted = true;
+            calculateAll();
+        });
+
+        // Полный сброс формы и результатов
+        document.getElementById('calcResetBtn')?.addEventListener('click', () => {
+            if (volumeInput) volumeInput.value = '';
+            if (priceInput) priceInput.value = '';
+            if (ukaz140Checkbox) ukaz140Checkbox.checked = false;
+            if (customsOnlyCheckbox) customsOnlyCheckbox.checked = false;
+            calcState.customsOnly = false;
+            isSubmitted = false;
+            updateReadyState();
         });
 
         document.getElementById('calcLeadBtn')?.addEventListener('click', () => {
             const originNames = { korea: 'Корея', europe: 'Европа', china: 'Китай', usa: 'США' };
-            const volText = volumeInput?.value.trim() ? `, ${volumeInput.value.trim()} см³` : '';
-            const priceText = priceInput?.value.trim() ? `, цена ${priceInput.value.trim()} ${state.inputCurrency}` : '';
-            openModal(`Расчёт авто (${originNames[state.origin]}${volText}${priceText})`);
+            const volText = volumeInput?.value.trim() ? ', ' + volumeInput.value.trim() + ' см³' : '';
+            const priceText = priceInput?.value.trim() ? ', цена ' + priceInput.value.trim() + ' ' + calcState.inputCurrency : '';
+            openModal('Расчёт авто (' + originNames[calcState.origin] + volText + priceText + ')');
         });
 
-        document.getElementById('calcResetBtn')?.addEventListener('click', () => {
-            state.origin = 'korea';
-            state.age = '3to5';
-            state.engine = 'petrol';
-            state.inputCurrency = 'USD';
-            state.outputCurrency = 'USD';
-            isCalculated = false;
-
-            if (volumeInput) volumeInput.value = '';
-            if (priceInput) priceInput.value = '';
-            if (ukaz140Checkbox) ukaz140Checkbox.checked = false;
-            volumeField?.classList.remove('is-disabled');
-
-            calcSection.querySelectorAll('[data-group]').forEach(group => {
-                const groupName = group.getAttribute('data-group');
-                group.querySelectorAll('button').forEach(btn => {
-                    btn.classList.toggle('active', btn.getAttribute('data-value') === state[groupName]);
-                });
-            });
-
-            resetDisplayToInitial();
-        });
-
-        // При открытии сайта: справа видны $650 и $250, а у пошлины и итога стоит прочерк «—»
-        resetDisplayToInitial();
+        clearResults();
     }
+
+    // Универсальный конвертер валют НБРБ (работает на любых страницах сайта)
+    const convModal = document.getElementById('nbrbConverterModal');
+    const convInputByn = document.getElementById('convInputByn');
+    const convInputUsd = document.getElementById('convInputUsd');
+    const convInputEur = document.getElementById('convInputEur');
+    const convRateBanner = document.getElementById('convRateBanner');
+
+    window.openNbrbConverter = function(amountByn) {
+        if (!convModal) return;
+        convRateBanner.innerHTML = 'Актуальный курс НБРБ: 1 USD = ' + rates.USD.toFixed(4) + ' BYN<br>1 EUR = ' + rates.EUR.toFixed(4) + ' BYN';
+        const val = parseFloat(amountByn) || 0;
+        if (val > 0) {
+            convInputByn.value = Math.round(val);
+            convInputUsd.value = Math.round(val / rates.USD);
+            convInputEur.value = Math.round(val / rates.EUR);
+        } else {
+            convInputByn.value = '';
+            convInputUsd.value = '';
+            convInputEur.value = '';
+        }
+        convModal.classList.add('open');
+    };
+
+    if (convModal) {
+        convInputByn?.addEventListener('input', () => {
+            const v = parseFloat(convInputByn.value) || 0;
+            convInputUsd.value = Math.round(v / rates.USD);
+            convInputEur.value = Math.round(v / rates.EUR);
+        });
+        convInputUsd?.addEventListener('input', () => {
+            const v = parseFloat(convInputUsd.value) || 0;
+            const byn = v * rates.USD;
+            convInputByn.value = Math.round(byn);
+            convInputEur.value = Math.round(byn / rates.EUR);
+        });
+        convInputEur?.addEventListener('input', () => {
+            const v = parseFloat(convInputEur.value) || 0;
+            const byn = v * rates.EUR;
+            convInputByn.value = Math.round(byn);
+            convInputUsd.value = Math.round(byn / rates.USD);
+        });
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-open-converter]');
+            if (trigger) {
+                const sum = trigger.getAttribute('data-open-converter');
+                window.openNbrbConverter(sum || lastTotalByn);
+            }
+        });
+
+        document.getElementById('openTotalConvBtn')?.addEventListener('click', () => {
+            window.openNbrbConverter(lastTotalByn);
+        });
+        document.getElementById('closeConvBtn')?.addEventListener('click', () => convModal.classList.remove('open'));
+        document.getElementById('convOverlay')?.addEventListener('click', () => convModal.classList.remove('open'));
+    }
+
+    const nbrbApi = ['https://', 'api.', 'nbrb.', 'by/exrates/rates/'].join('');
+    Promise.all([
+        fetch(nbrbApi + '431').then(r => r.json()).catch(() => null),
+        fetch(nbrbApi + '451').then(r => r.json()).catch(() => null)
+    ]).then(([usdData, eurData]) => {
+        if (usdData?.Cur_OfficialRate) rates.USD = usdData.Cur_OfficialRate;
+        if (eurData?.Cur_OfficialRate) rates.EUR = eurData.Cur_OfficialRate;
+
+        updatePopularCarsByn(rates.USD);
+        if (typeof recalcFn === 'function') recalcFn();
+    });
 
     // 15. Подсветка активного пункта меню при клике и прокрутке
     const navLinks = document.querySelectorAll('.nav__link');
@@ -2165,27 +2411,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', updateRevealStates, { passive: true });
         updateRevealStates();
     }
-
-    // 19. Ленивая подгрузка фоновых изображений карточек авто и видеообзоров
-    const lazyBgElements = document.querySelectorAll('[data-bg]');
-    if ('IntersectionObserver' in window) {
-        const bgObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    el.style.backgroundImage = `url('${el.dataset.bg}')`;
-                    el.removeAttribute('data-bg');
-                    obs.unobserve(el);
-                }
-            });
-        }, { rootMargin: '250px 0px' });
-        lazyBgElements.forEach(el => bgObserver.observe(el));
-    } else {
-        lazyBgElements.forEach(el => {
-            el.style.backgroundImage = `url('${el.dataset.bg}')`;
-        });
-    }
-
 
 });
 
