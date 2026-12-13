@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
             drive: 'Полный',
             power: '530 л.с.',
             badge: 'Доступна к заказу',
-            img: 'img/car-0.webp',
+            img: 'img/car-bmwM850i.webp',
             images: [
                 'img/car-bmwM850i.webp',
                 'img/car-1.webp',
@@ -1959,14 +1959,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const convInputEur = document.getElementById('convInputEur');
     const convRateBanner = document.getElementById('convRateBanner');
 
-    window.openNbrbConverter = function(amountByn) {
+    function formatConvNum(num) {
+        const rounded = Math.round(num);
+        return rounded > 0 ? rounded.toLocaleString('ru-RU') : '';
+    }
+
+    function parseConvNum(str) {
+        return parseFloat(String(str).replace(/\s+/g, '').replace(',', '.')) || 0;
+    }
+
+    window.openNbrbConverter = function (amountByn) {
         if (!convModal) return;
         convRateBanner.innerHTML = 'Актуальный курс НБРБ: 1 USD = ' + rates.USD.toFixed(4) + ' BYN<br>1 EUR = ' + rates.EUR.toFixed(4) + ' BYN';
-        const val = parseFloat(amountByn) || 0;
+        const val = parseConvNum(amountByn);
         if (val > 0) {
-            convInputByn.value = Math.round(val);
-            convInputUsd.value = Math.round(val / rates.USD);
-            convInputEur.value = Math.round(val / rates.EUR);
+            convInputByn.value = formatConvNum(val);
+            convInputUsd.value = formatConvNum(val / rates.USD);
+            convInputEur.value = formatConvNum(val / rates.EUR);
         } else {
             convInputByn.value = '';
             convInputUsd.value = '';
@@ -1977,21 +1986,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (convModal) {
         convInputByn?.addEventListener('input', () => {
-            const v = parseFloat(convInputByn.value) || 0;
-            convInputUsd.value = Math.round(v / rates.USD);
-            convInputEur.value = Math.round(v / rates.EUR);
+            const v = parseConvNum(convInputByn.value);
+            convInputByn.value = formatConvNum(v);
+            convInputUsd.value = formatConvNum(v / rates.USD);
+            convInputEur.value = formatConvNum(v / rates.EUR);
         });
         convInputUsd?.addEventListener('input', () => {
-            const v = parseFloat(convInputUsd.value) || 0;
+            const v = parseConvNum(convInputUsd.value);
             const byn = v * rates.USD;
-            convInputByn.value = Math.round(byn);
-            convInputEur.value = Math.round(byn / rates.EUR);
+            convInputUsd.value = formatConvNum(v);
+            convInputByn.value = formatConvNum(byn);
+            convInputEur.value = formatConvNum(byn / rates.EUR);
         });
         convInputEur?.addEventListener('input', () => {
-            const v = parseFloat(convInputEur.value) || 0;
+            const v = parseConvNum(convInputEur.value);
             const byn = v * rates.EUR;
-            convInputByn.value = Math.round(byn);
-            convInputUsd.value = Math.round(byn / rates.USD);
+            convInputEur.value = formatConvNum(v);
+            convInputByn.value = formatConvNum(byn);
+            convInputUsd.value = formatConvNum(byn / rates.USD);
         });
 
         document.addEventListener('click', (e) => {
