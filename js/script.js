@@ -436,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mileage: '12 000 км',
             drive: 'Полный',
             power: '530 л.с.',
-            badge: 'Доступна к заказу',
+            badge: 'Доступен к заказу',
             img: 'img/car-bmwM850i.webp',
             images: [
                 'img/car-bmwM850i.webp',
